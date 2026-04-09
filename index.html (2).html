@@ -1,0 +1,1814 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Abnormal Psychology — Complete Course</title>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;700;900&family=DM+Sans:wght@300;400;500;600&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --bg: #0d0f14;
+    --bg2: #141720;
+    --bg3: #1c2030;
+    --card: #1e2235;
+    --border: rgba(255,255,255,0.08);
+    --accent: #7c6ef0;
+    --accent2: #5ac8a8;
+    --accent3: #e07070;
+    --accent4: #e8b56a;
+    --text: #e8e8f0;
+    --muted: #8890a4;
+    --heading: #ffffff;
+  }
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  body { font-family: 'DM Sans', sans-serif; background: var(--bg); color: var(--text); min-height: 100vh; }
+
+  /* LAYOUT */
+  .app { display: flex; min-height: 100vh; }
+  .sidebar {
+    width: 280px; min-width: 280px; background: var(--bg2);
+    border-right: 1px solid var(--border);
+    display: flex; flex-direction: column;
+    position: fixed; top: 0; left: 0; height: 100vh;
+    overflow-y: auto; z-index: 100;
+    transition: transform 0.3s;
+  }
+  .sidebar-logo {
+    padding: 24px 20px 16px;
+    border-bottom: 1px solid var(--border);
+  }
+  .sidebar-logo h1 {
+    font-family: 'Playfair Display', serif;
+    font-size: 15px; font-weight: 700;
+    color: var(--accent); letter-spacing: 0.5px;
+    line-height: 1.3;
+  }
+  .sidebar-logo p { font-size: 11px; color: var(--muted); margin-top: 3px; }
+
+  .sidebar-search {
+    padding: 12px 16px;
+    border-bottom: 1px solid var(--border);
+  }
+  .sidebar-search input {
+    width: 100%; background: var(--bg3); border: 1px solid var(--border);
+    border-radius: 8px; padding: 8px 12px; color: var(--text);
+    font-size: 13px; font-family: 'DM Sans', sans-serif;
+    outline: none;
+  }
+  .sidebar-search input::placeholder { color: var(--muted); }
+  .sidebar-search input:focus { border-color: var(--accent); }
+
+  .sidebar-nav { flex: 1; padding: 8px 0; }
+  .nav-section-title {
+    font-size: 10px; font-weight: 600; letter-spacing: 1.5px;
+    text-transform: uppercase; color: var(--muted);
+    padding: 12px 20px 6px;
+  }
+  .nav-item {
+    display: flex; align-items: center; gap: 10px;
+    padding: 9px 20px; cursor: pointer;
+    font-size: 13px; color: var(--muted);
+    border-left: 2px solid transparent;
+    transition: all 0.15s;
+    line-height: 1.4;
+  }
+  .nav-item:hover { color: var(--text); background: var(--bg3); }
+  .nav-item.active {
+    color: var(--accent); background: rgba(124,110,240,0.1);
+    border-left-color: var(--accent);
+  }
+  .nav-item .icon { font-size: 14px; min-width: 18px; text-align: center; }
+  .nav-progress {
+    width: 6px; height: 6px; border-radius: 50%;
+    background: var(--accent2); margin-left: auto; opacity: 0;
+  }
+  .nav-item.done .nav-progress { opacity: 1; }
+
+  .main { margin-left: 280px; flex: 1; }
+
+  /* TOPBAR */
+  .topbar {
+    position: sticky; top: 0; z-index: 50;
+    background: rgba(13,15,20,0.9); backdrop-filter: blur(12px);
+    border-bottom: 1px solid var(--border);
+    padding: 14px 40px; display: flex; align-items: center;
+    justify-content: space-between;
+  }
+  .topbar-title { font-size: 15px; font-weight: 500; color: var(--heading); }
+  .topbar-breadcrumb { font-size: 12px; color: var(--muted); }
+  .progress-pill {
+    background: var(--bg3); border-radius: 20px;
+    padding: 5px 14px; font-size: 12px; color: var(--accent2);
+    border: 1px solid rgba(90,200,168,0.2);
+  }
+
+  /* CONTENT AREA */
+  .content { padding: 48px 40px 80px; max-width: 900px; }
+
+  /* HERO */
+  .hero {
+    background: linear-gradient(135deg, rgba(124,110,240,0.15) 0%, rgba(90,200,168,0.08) 100%);
+    border: 1px solid rgba(124,110,240,0.2);
+    border-radius: 16px; padding: 40px 48px; margin-bottom: 40px;
+  }
+  .hero-tag {
+    display: inline-block; background: rgba(124,110,240,0.2);
+    color: var(--accent); border-radius: 20px;
+    padding: 4px 14px; font-size: 11px; font-weight: 600;
+    letter-spacing: 1px; text-transform: uppercase;
+    margin-bottom: 16px;
+  }
+  .hero h2 {
+    font-family: 'Playfair Display', serif;
+    font-size: 36px; font-weight: 700; color: var(--heading);
+    line-height: 1.2; margin-bottom: 14px;
+  }
+  .hero p { color: var(--muted); font-size: 16px; line-height: 1.7; max-width: 600px; }
+  .hero-stats {
+    display: flex; gap: 32px; margin-top: 24px;
+    padding-top: 24px; border-top: 1px solid var(--border);
+  }
+  .hero-stat .num {
+    font-size: 24px; font-weight: 600; color: var(--heading);
+  }
+  .hero-stat .label { font-size: 12px; color: var(--muted); margin-top: 2px; }
+
+  /* CARDS GRID */
+  .grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 16px; margin-bottom: 32px; }
+  .card {
+    background: var(--card); border: 1px solid var(--border);
+    border-radius: 12px; padding: 20px 22px;
+    cursor: pointer; transition: all 0.2s;
+  }
+  .card:hover { border-color: var(--accent); transform: translateY(-2px); }
+  .card-icon { font-size: 22px; margin-bottom: 10px; }
+  .card-title { font-size: 14px; font-weight: 600; color: var(--heading); margin-bottom: 6px; }
+  .card-desc { font-size: 12px; color: var(--muted); line-height: 1.6; }
+
+  /* SECTIONS */
+  .section { margin-bottom: 48px; }
+  .section-header {
+    display: flex; align-items: center; gap: 12px;
+    margin-bottom: 24px;
+  }
+  .section-number {
+    width: 32px; height: 32px; border-radius: 50%;
+    background: rgba(124,110,240,0.15); border: 1px solid rgba(124,110,240,0.3);
+    display: flex; align-items: center; justify-content: center;
+    font-size: 13px; font-weight: 600; color: var(--accent);
+    flex-shrink: 0;
+  }
+  .section h2 {
+    font-family: 'Playfair Display', serif;
+    font-size: 26px; font-weight: 700; color: var(--heading);
+  }
+
+  /* CONTENT BLOCKS */
+  .prose { color: var(--text); font-size: 15px; line-height: 1.8; }
+  .prose p { margin-bottom: 16px; }
+  .prose strong { color: var(--heading); font-weight: 600; }
+  .prose em { color: var(--accent2); font-style: normal; font-weight: 500; }
+
+  .info-box {
+    background: rgba(90,200,168,0.08); border: 1px solid rgba(90,200,168,0.2);
+    border-left: 3px solid var(--accent2); border-radius: 0 10px 10px 0;
+    padding: 16px 20px; margin: 20px 0; font-size: 14px;
+    color: var(--text); line-height: 1.7;
+  }
+  .warning-box {
+    background: rgba(224,112,112,0.08); border: 1px solid rgba(224,112,112,0.2);
+    border-left: 3px solid var(--accent3); border-radius: 0 10px 10px 0;
+    padding: 16px 20px; margin: 20px 0; font-size: 14px;
+  }
+  .tip-box {
+    background: rgba(232,181,106,0.08); border: 1px solid rgba(232,181,106,0.2);
+    border-left: 3px solid var(--accent4); border-radius: 0 10px 10px 0;
+    padding: 16px 20px; margin: 20px 0; font-size: 14px;
+  }
+  .box-title {
+    font-size: 11px; font-weight: 700; letter-spacing: 1px; text-transform: uppercase;
+    color: var(--muted); margin-bottom: 6px;
+  }
+
+  /* TABLES */
+  .table-wrap { overflow-x: auto; margin: 20px 0; }
+  table { width: 100%; border-collapse: collapse; font-size: 13px; }
+  th {
+    background: var(--bg3); color: var(--muted);
+    font-size: 10px; font-weight: 600; letter-spacing: 1px;
+    text-transform: uppercase; padding: 10px 14px; text-align: left;
+    border-bottom: 1px solid var(--border);
+  }
+  td {
+    padding: 10px 14px; border-bottom: 1px solid var(--border);
+    color: var(--text); vertical-align: top; line-height: 1.5;
+  }
+  tr:last-child td { border-bottom: none; }
+  tr:hover td { background: rgba(255,255,255,0.02); }
+
+  /* PILLS / TAGS */
+  .tags { display: flex; flex-wrap: wrap; gap: 8px; margin: 16px 0; }
+  .tag {
+    background: var(--bg3); border: 1px solid var(--border);
+    border-radius: 20px; padding: 4px 12px;
+    font-size: 12px; color: var(--muted);
+  }
+  .tag.accent { background: rgba(124,110,240,0.15); border-color: rgba(124,110,240,0.3); color: var(--accent); }
+  .tag.green { background: rgba(90,200,168,0.12); border-color: rgba(90,200,168,0.3); color: var(--accent2); }
+  .tag.red { background: rgba(224,112,112,0.12); border-color: rgba(224,112,112,0.3); color: var(--accent3); }
+
+  /* ACCORDION */
+  .accordion { margin: 16px 0; }
+  .acc-item {
+    background: var(--card); border: 1px solid var(--border);
+    border-radius: 10px; margin-bottom: 8px; overflow: hidden;
+  }
+  .acc-header {
+    display: flex; align-items: center; justify-content: space-between;
+    padding: 14px 18px; cursor: pointer;
+    font-size: 14px; font-weight: 500; color: var(--heading);
+    transition: background 0.15s;
+  }
+  .acc-header:hover { background: rgba(255,255,255,0.03); }
+  .acc-body {
+    padding: 0 18px; max-height: 0; overflow: hidden;
+    transition: max-height 0.3s, padding 0.3s;
+    font-size: 14px; color: var(--text); line-height: 1.7;
+  }
+  .acc-body.open { max-height: 800px; padding: 4px 18px 16px; }
+  .acc-arrow { transition: transform 0.3s; color: var(--muted); }
+  .acc-arrow.open { transform: rotate(180deg); }
+
+  /* QUIZ */
+  .quiz-card {
+    background: var(--card); border: 1px solid var(--border);
+    border-radius: 12px; padding: 24px; margin: 24px 0;
+  }
+  .quiz-q { font-size: 15px; font-weight: 500; color: var(--heading); margin-bottom: 18px; }
+  .quiz-options { display: flex; flex-direction: column; gap: 10px; }
+  .quiz-opt {
+    background: var(--bg3); border: 1px solid var(--border);
+    border-radius: 8px; padding: 12px 16px;
+    font-size: 13px; cursor: pointer; color: var(--text);
+    transition: all 0.15s;
+  }
+  .quiz-opt:hover { border-color: var(--accent); color: var(--heading); }
+  .quiz-opt.correct { background: rgba(90,200,168,0.15); border-color: var(--accent2); color: var(--accent2); }
+  .quiz-opt.wrong { background: rgba(224,112,112,0.12); border-color: var(--accent3); color: var(--accent3); }
+  .quiz-feedback { margin-top: 14px; font-size: 13px; color: var(--muted); display: none; }
+  .quiz-feedback.show { display: block; }
+
+  /* DIVIDER */
+  .divider { border: none; border-top: 1px solid var(--border); margin: 32px 0; }
+
+  /* TIMELINE */
+  .timeline { margin: 20px 0; }
+  .tl-item { display: flex; gap: 16px; margin-bottom: 20px; }
+  .tl-dot-wrap { display: flex; flex-direction: column; align-items: center; }
+  .tl-dot {
+    width: 10px; height: 10px; border-radius: 50%;
+    background: var(--accent); margin-top: 4px; flex-shrink: 0;
+  }
+  .tl-line { width: 1px; background: var(--border); flex: 1; margin-top: 4px; }
+  .tl-content { padding-bottom: 4px; }
+  .tl-year { font-size: 11px; font-weight: 600; color: var(--accent); margin-bottom: 4px; }
+  .tl-title { font-size: 14px; font-weight: 500; color: var(--heading); margin-bottom: 4px; }
+  .tl-body { font-size: 13px; color: var(--muted); line-height: 1.6; }
+
+  /* COMPARISON GRID */
+  .compare-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; margin: 20px 0; }
+  .compare-col {
+    background: var(--card); border: 1px solid var(--border);
+    border-radius: 12px; padding: 18px 20px;
+  }
+  .compare-col-title {
+    font-size: 12px; font-weight: 600; text-transform: uppercase;
+    letter-spacing: 1px; margin-bottom: 14px; padding-bottom: 10px;
+    border-bottom: 1px solid var(--border);
+  }
+  .compare-col-title.dsm { color: var(--accent); }
+  .compare-col-title.icd { color: var(--accent2); }
+  .compare-row { font-size: 13px; color: var(--text); margin-bottom: 10px; line-height: 1.6; }
+  .compare-label { font-weight: 500; color: var(--muted); font-size: 11px; text-transform: uppercase; letter-spacing: 0.8px; margin-bottom: 2px; }
+
+  /* MOBILE */
+  .menu-btn {
+    display: none; background: none; border: 1px solid var(--border);
+    border-radius: 6px; padding: 6px 10px; color: var(--text);
+    cursor: pointer; font-size: 16px;
+  }
+  @media (max-width: 860px) {
+    .sidebar { transform: translateX(-100%); }
+    .sidebar.open { transform: translateX(0); }
+    .main { margin-left: 0; }
+    .menu-btn { display: block; }
+    .content { padding: 24px 20px 60px; }
+    .topbar { padding: 14px 20px; }
+    .hero { padding: 28px 24px; }
+    .hero h2 { font-size: 26px; }
+    .grid { grid-template-columns: 1fr; }
+    .compare-grid { grid-template-columns: 1fr; }
+  }
+
+  .overlay {
+    display: none; position: fixed; inset: 0;
+    background: rgba(0,0,0,0.6); z-index: 99;
+  }
+  .overlay.show { display: block; }
+
+  /* HIGHLIGHT */
+  .highlight {
+    background: rgba(124,110,240,0.15); padding: 2px 6px;
+    border-radius: 4px; color: var(--accent); font-weight: 500;
+  }
+  .page { display: none; }
+  .page.active { display: block; }
+
+  /* MSE TABLE */
+  .mse-grid {
+    display: grid; grid-template-columns: repeat(3, 1fr); gap: 12px; margin: 16px 0;
+  }
+  .mse-card {
+    background: var(--bg3); border: 1px solid var(--border);
+    border-radius: 10px; padding: 14px 16px;
+  }
+  .mse-area { font-size: 11px; font-weight: 700; text-transform: uppercase; letter-spacing: 1px; color: var(--accent); margin-bottom: 8px; }
+  .mse-items { font-size: 12px; color: var(--muted); line-height: 1.7; }
+
+  @media (max-width: 600px) { .mse-grid { grid-template-columns: 1fr 1fr; } }
+</style>
+</head>
+<body>
+
+<div class="overlay" id="overlay" onclick="closeSidebar()"></div>
+
+<div class="app">
+  <!-- SIDEBAR -->
+  <aside class="sidebar" id="sidebar">
+    <div class="sidebar-logo">
+      <h1>Abnormal Psychology<br>Complete Course</h1>
+      <p>Based on Hooley, DSM-5 & ICD-10</p>
+    </div>
+    <div class="sidebar-search">
+      <input type="text" id="searchInput" placeholder="Search topics..." oninput="filterNav(this.value)">
+    </div>
+    <nav class="sidebar-nav" id="navList">
+      <div class="nav-section-title">Foundations</div>
+      <div class="nav-item active" onclick="showPage('intro')" data-label="Introduction & Overview">
+        <span class="icon">🏠</span> Introduction & Overview
+        <span class="nav-progress"></span>
+      </div>
+      <div class="nav-item" onclick="showPage('definitions')" data-label="Definition & Scope">
+        <span class="icon">📐</span> Definition & Scope
+        <span class="nav-progress"></span>
+      </div>
+      <div class="nav-item" onclick="showPage('history')" data-label="History of Abnormal Behavior">
+        <span class="icon">🏛️</span> Historical Conceptions
+        <span class="nav-progress"></span>
+      </div>
+      <div class="nav-item" onclick="showPage('approaches')" data-label="Approaches to Psychopathology">
+        <span class="icon">🔬</span> Approaches to Psychopathology
+        <span class="nav-progress"></span>
+      </div>
+      <div class="nav-item" onclick="showPage('histmse')" data-label="History Taking & MSE">
+        <span class="icon">📋</span> History Taking & MSE
+        <span class="nav-progress"></span>
+      </div>
+
+      <div class="nav-section-title">Classification</div>
+      <div class="nav-item" onclick="showPage('dsm')" data-label="DSM-5 Classification">
+        <span class="icon">📖</span> DSM-5 Classification
+        <span class="nav-progress"></span>
+      </div>
+      <div class="nav-item" onclick="showPage('icd')" data-label="ICD-10 Classification">
+        <span class="icon">🌍</span> ICD-10 Classification
+        <span class="nav-progress"></span>
+      </div>
+
+      <div class="nav-section-title">Disorders</div>
+      <div class="nav-item" onclick="showPage('organic')" data-label="Organic Disorders">
+        <span class="icon">🧠</span> Organic Disorders
+        <span class="nav-progress"></span>
+      </div>
+      <div class="nav-item" onclick="showPage('anxiety')" data-label="Anxiety & Somatoform Disorders">
+        <span class="icon">😰</span> Anxiety & Somatoform
+        <span class="nav-progress"></span>
+      </div>
+      <div class="nav-item" onclick="showPage('mood')" data-label="Mood Disorders & Suicide">
+        <span class="icon">💔</span> Mood Disorders & Suicide
+        <span class="nav-progress"></span>
+      </div>
+      <div class="nav-item" onclick="showPage('psychotic')" data-label="Psychotic Disorders">
+        <span class="icon">🌀</span> Psychotic Disorders
+        <span class="nav-progress"></span>
+      </div>
+      <div class="nav-item" onclick="showPage('dissociative')" data-label="Dissociative Disorders">
+        <span class="icon">🪞</span> Dissociative Disorders
+        <span class="nav-progress"></span>
+      </div>
+      <div class="nav-item" onclick="showPage('substance')" data-label="Substance Related Disorders">
+        <span class="icon">💊</span> Substance-Related Disorders
+        <span class="nav-progress"></span>
+      </div>
+      <div class="nav-item" onclick="showPage('idd')" data-label="IDD & Childhood Disorders">
+        <span class="icon">👶</span> IDD & Childhood Disorders
+        <span class="nav-progress"></span>
+      </div>
+      <div class="nav-item" onclick="showPage('personality')" data-label="Personality Disorders">
+        <span class="icon">🎭</span> Personality Disorders
+        <span class="nav-progress"></span>
+      </div>
+
+      <div class="nav-section-title">Review</div>
+      <div class="nav-item" onclick="showPage('quiz')" data-label="Quiz & Self-Assessment">
+        <span class="icon">✏️</span> Quiz & Self-Assessment
+        <span class="nav-progress"></span>
+      </div>
+    </nav>
+  </aside>
+
+  <!-- MAIN -->
+  <div class="main">
+    <div class="topbar">
+      <div style="display:flex;align-items:center;gap:12px;">
+        <button class="menu-btn" onclick="toggleSidebar()">☰</button>
+        <div>
+          <div class="topbar-breadcrumb">Abnormal Psychology Course</div>
+          <div class="topbar-title" id="pageTitle">Introduction & Overview</div>
+        </div>
+      </div>
+      <div class="progress-pill" id="progressPill">0 of 13 completed</div>
+    </div>
+
+    <div class="content">
+
+      <!-- ========== INTRO PAGE ========== -->
+      <div class="page active" id="page-intro">
+        <div class="hero">
+          <div class="hero-tag">Complete Course</div>
+          <h2>Abnormal Psychology</h2>
+          <p>A comprehensive study guide covering all major topics from Hooley et al., DSM-5 (APA, 2013), and ICD-10 (WHO). Built to take you from foundational concepts to clinical classification and specific disorders.</p>
+          <div class="hero-stats">
+            <div class="hero-stat"><div class="num">13</div><div class="label">Topics Covered</div></div>
+            <div class="hero-stat"><div class="num">DSM-5</div><div class="label">+ ICD-10</div></div>
+            <div class="hero-stat"><div class="num">Interactive</div><div class="label">Quizzes Included</div></div>
+          </div>
+        </div>
+
+        <div class="grid">
+          <div class="card" onclick="showPage('definitions')">
+            <div class="card-icon">📐</div>
+            <div class="card-title">Definition & Scope</div>
+            <div class="card-desc">What is abnormal behavior? The 4 D's framework, scope of abnormal psychology</div>
+          </div>
+          <div class="card" onclick="showPage('history')">
+            <div class="card-icon">🏛️</div>
+            <div class="card-title">Historical Conceptions</div>
+            <div class="card-desc">From demonology to modern neuroscience — the evolution of understanding</div>
+          </div>
+          <div class="card" onclick="showPage('approaches')">
+            <div class="card-icon">🔬</div>
+            <div class="card-title">Approaches to Psychopathology</div>
+            <div class="card-desc">Biological, psychological, and sociocultural models explained</div>
+          </div>
+          <div class="card" onclick="showPage('histmse')">
+            <div class="card-icon">📋</div>
+            <div class="card-title">History Taking & MSE</div>
+            <div class="card-desc">Clinical assessment, psychiatric history, Mental State Examination</div>
+          </div>
+          <div class="card" onclick="showPage('dsm')">
+            <div class="card-icon">📖</div>
+            <div class="card-title">DSM-5 Classification</div>
+            <div class="card-desc">Diagnostic criteria, categories, multiaxial changes, key features</div>
+          </div>
+          <div class="card" onclick="showPage('icd')">
+            <div class="card-icon">🌍</div>
+            <div class="card-title">ICD-10 Classification</div>
+            <div class="card-desc">WHO international system, Chapter V (F codes), comparison with DSM</div>
+          </div>
+        </div>
+
+        <div style="margin-top:8px;">
+          <h3 style="color:var(--heading);font-size:16px;margin-bottom:16px;">Disorder Topics</h3>
+          <div class="grid">
+            <div class="card" onclick="showPage('organic')">
+              <div class="card-icon">🧠</div>
+              <div class="card-title">Organic Disorders</div>
+              <div class="card-desc">Neurocognitive disorders, dementia, delirium, head injury</div>
+            </div>
+            <div class="card" onclick="showPage('anxiety')">
+              <div class="card-icon">😰</div>
+              <div class="card-title">Anxiety & Somatoform</div>
+              <div class="card-desc">GAD, panic, phobias, OCD, PTSD, somatic symptom disorders</div>
+            </div>
+            <div class="card" onclick="showPage('mood')">
+              <div class="card-icon">💔</div>
+              <div class="card-title">Mood Disorders & Suicide</div>
+              <div class="card-desc">MDD, bipolar spectrum, dysthymia, suicidology</div>
+            </div>
+            <div class="card" onclick="showPage('psychotic')">
+              <div class="card-icon">🌀</div>
+              <div class="card-title">Psychotic Disorders</div>
+              <div class="card-desc">Schizophrenia, delusional disorders, brief psychosis</div>
+            </div>
+            <div class="card" onclick="showPage('dissociative')">
+              <div class="card-icon">🪞</div>
+              <div class="card-title">Dissociative Disorders</div>
+              <div class="card-desc">DID, amnesia, depersonalization, fugue states</div>
+            </div>
+            <div class="card" onclick="showPage('substance')">
+              <div class="card-icon">💊</div>
+              <div class="card-title">Substance-Related Disorders</div>
+              <div class="card-desc">Alcohol, stimulants, opioids, hallucinogens, dependence vs. use</div>
+            </div>
+            <div class="card" onclick="showPage('idd')">
+              <div class="card-icon">👶</div>
+              <div class="card-title">IDD & Childhood Disorders</div>
+              <div class="card-desc">Intellectual disability, ADHD, autism spectrum, conduct disorders</div>
+            </div>
+            <div class="card" onclick="showPage('personality')">
+              <div class="card-icon">🎭</div>
+              <div class="card-title">Personality Disorders</div>
+              <div class="card-desc">All 10 types across Clusters A, B, C with diagnostic criteria</div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- ========== DEFINITIONS PAGE ========== -->
+      <div class="page" id="page-definitions">
+        <div class="section">
+          <div class="section-header">
+            <div class="section-number">1</div>
+            <h2>Definition & Scope of Abnormal Psychology</h2>
+          </div>
+
+          <div class="prose">
+            <p>Abnormal psychology is the scientific study of abnormal behavior in order to <strong>describe, predict, explain, and change</strong> abnormal patterns of functioning. It examines mental disorders — their nature, causes, and treatment.</p>
+          </div>
+
+          <div class="info-box">
+            <div class="box-title">Key Point</div>
+            No single behavior is inherently abnormal. Context, culture, frequency, and distress level all determine whether a behavior is classified as abnormal.
+          </div>
+
+          <h3 style="color:var(--heading);font-size:18px;margin:28px 0 16px;">The 4 D's Framework</h3>
+          <p style="color:var(--muted);font-size:14px;margin-bottom:16px;">The most widely used framework for identifying abnormal behavior. A behavior is considered abnormal when it involves one or more of these:</p>
+
+          <div class="grid" style="margin-bottom:24px;">
+            <div class="card" style="border-color:rgba(124,110,240,0.3);">
+              <div class="card-icon">⚠️</div>
+              <div class="card-title" style="color:var(--accent);">Deviance</div>
+              <div class="card-desc">Behavior that departs significantly from the norms of the individual's culture or society. What is "normal" varies across cultures and time periods.</div>
+            </div>
+            <div class="card" style="border-color:rgba(90,200,168,0.3);">
+              <div class="card-icon">😔</div>
+              <div class="card-title" style="color:var(--accent2);">Distress</div>
+              <div class="card-desc">Personal suffering or negative feelings (anxiety, sadness, fear) experienced by the individual. However, distress alone is not sufficient — some disorders cause little subjective distress.</div>
+            </div>
+            <div class="card" style="border-color:rgba(224,112,112,0.3);">
+              <div class="card-icon">🚧</div>
+              <div class="card-title" style="color:var(--accent3);">Dysfunction</div>
+              <div class="card-desc">Impairment in occupational, social, or personal functioning. The behavior interferes with daily life activities, relationships, or work.</div>
+            </div>
+            <div class="card" style="border-color:rgba(232,181,106,0.3);">
+              <div class="card-icon">💀</div>
+              <div class="card-title" style="color:var(--accent4);">Danger</div>
+              <div class="card-desc">Risk of harm to self or others. Behaviors that are threatening or dangerous, though dangerous behavior is rare in most mental disorders.</div>
+            </div>
+          </div>
+
+          <div class="tip-box">
+            <div class="box-title">Exam Tip</div>
+            Remember that the 4 D's are guidelines, not absolute criteria. DSM-5 emphasizes that a mental disorder represents a <em>clinically significant disturbance</em> in cognition, emotion regulation, or behavior that reflects a dysfunction in psychological, biological, or developmental processes.
+          </div>
+
+          <h3 style="color:var(--heading);font-size:18px;margin:28px 0 16px;">Scope of Abnormal Psychology</h3>
+          <div class="prose">
+            <p>Abnormal psychology encompasses several distinct areas of study and practice:</p>
+          </div>
+
+          <div class="table-wrap">
+            <table>
+              <tr>
+                <th>Area</th>
+                <th>Focus</th>
+                <th>Example Questions</th>
+              </tr>
+              <tr>
+                <td><strong>Clinical description</strong></td>
+                <td>Characterizing the nature and pattern of a disorder</td>
+                <td>What are the symptoms? How common is it?</td>
+              </tr>
+              <tr>
+                <td><strong>Causation (etiology)</strong></td>
+                <td>Understanding origins — biological, psychological, social</td>
+                <td>Why does schizophrenia develop?</td>
+              </tr>
+              <tr>
+                <td><strong>Treatment</strong></td>
+                <td>Developing and testing interventions</td>
+                <td>What therapies are most effective?</td>
+              </tr>
+              <tr>
+                <td><strong>Prevention</strong></td>
+                <td>Reducing incidence and risk factors</td>
+                <td>How can we prevent depression?</td>
+              </tr>
+              <tr>
+                <td><strong>Research</strong></td>
+                <td>Scientific study of all above areas</td>
+                <td>What genes are linked to bipolar disorder?</td>
+              </tr>
+            </table>
+          </div>
+
+          <h3 style="color:var(--heading);font-size:18px;margin:28px 0 16px;">Key Concepts: Prevalence & Incidence</h3>
+          <div class="grid">
+            <div class="card">
+              <div class="card-title">Prevalence</div>
+              <div class="card-desc">The <em>total number</em> of cases of a disorder in a population at a given time. Includes both new and existing cases.<br><br><strong>Point prevalence:</strong> at one moment<br><strong>Lifetime prevalence:</strong> at any point in life</div>
+            </div>
+            <div class="card">
+              <div class="card-title">Incidence</div>
+              <div class="card-desc">The <em>number of new cases</em> appearing in a population over a given time period. Gives information about the rate of onset of a disorder.</div>
+            </div>
+          </div>
+
+          <div class="info-box" style="margin-top:24px;">
+            <div class="box-title">Cultural Considerations</div>
+            Definitions of abnormality are culturally relative. A behavior considered abnormal in one culture may be entirely normal in another (e.g., hearing the voice of a deceased ancestor in some indigenous cultures). This challenges universal definitions of mental disorder.
+          </div>
+        </div>
+      </div>
+
+      <!-- ========== HISTORY PAGE ========== -->
+      <div class="page" id="page-history">
+        <div class="section">
+          <div class="section-header">
+            <div class="section-number">2</div>
+            <h2>Historical Conceptions of Abnormal Behavior</h2>
+          </div>
+          <div class="prose"><p>The understanding of mental disorders has evolved dramatically over centuries — from supernatural explanations to scientific medicine.</p></div>
+
+          <div class="timeline">
+            <div class="tl-item">
+              <div class="tl-dot-wrap"><div class="tl-dot"></div><div class="tl-line"></div></div>
+              <div class="tl-content">
+                <div class="tl-year">Prehistoric & Ancient Times</div>
+                <div class="tl-title">Demonology & Supernatural Explanations</div>
+                <div class="tl-body">Mental illness was attributed to evil spirits, gods, or supernatural forces. Treatment involved <strong>trephination</strong> (drilling holes in the skull) to release evil spirits. Exorcism and magical rituals were common. This view persisted for thousands of years.</div>
+              </div>
+            </div>
+            <div class="tl-item">
+              <div class="tl-dot-wrap"><div class="tl-dot" style="background:var(--accent2)"></div><div class="tl-line"></div></div>
+              <div class="tl-content">
+                <div class="tl-year">~400 BCE — Ancient Greece</div>
+                <div class="tl-title">Hippocrates: Medical Model Begins</div>
+                <div class="tl-body">Hippocrates (460–377 BCE) rejected supernatural explanations and proposed that mental illness had natural causes. He described <strong>melancholia</strong> (depression), <strong>mania</strong>, and <strong>phrenitis</strong> (brain fever). He proposed the humoral theory — imbalances of <em>black bile, yellow bile, blood, and phlegm</em> caused mental illness. This was revolutionary — the first biological model.</div>
+              </div>
+            </div>
+            <div class="tl-item">
+              <div class="tl-dot-wrap"><div class="tl-dot" style="background:var(--accent3)"></div><div class="tl-line"></div></div>
+              <div class="tl-content">
+                <div class="tl-year">Middle Ages (500–1500 CE)</div>
+                <div class="tl-title">Return of Demonology & Witch Hunts</div>
+                <div class="tl-body">Church influence led to resurgence of supernatural explanations. People with mental illness were accused of witchcraft. The <em>Malleus Maleficarum</em> (1487) — "Hammer of Witches" — provided guidelines for identifying and executing witches. Mass hysteria episodes (St. Vitus' Dance, Dancing Mania) occurred. Asylums ("madhouses") emerged but conditions were inhumane.</div>
+              </div>
+            </div>
+            <div class="tl-item">
+              <div class="tl-dot-wrap"><div class="tl-dot" style="background:var(--accent4)"></div><div class="tl-line"></div></div>
+              <div class="tl-content">
+                <div class="tl-year">Renaissance & 17th–18th Century</div>
+                <div class="tl-title">Humanitarian Reform Movement</div>
+                <div class="tl-body"><strong>Philippe Pinel</strong> (France, 1793) unchained patients at Bicêtre Hospital — "moral treatment" began. <strong>William Tuke</strong> founded York Retreat in England with humane care. <strong>Benjamin Rush</strong> in America advocated for psychological causes. Asylums reformed into more humane institutions. Mental illness recognized as a medical condition.</div>
+              </div>
+            </div>
+            <div class="tl-item">
+              <div class="tl-dot-wrap"><div class="tl-dot" style="background:var(--accent2)"></div><div class="tl-line"></div></div>
+              <div class="tl-content">
+                <div class="tl-year">19th Century</div>
+                <div class="tl-title">Scientific Classification & Germ Theory</div>
+                <div class="tl-body"><strong>Emil Kraepelin</strong> (1856–1926) developed the first comprehensive classification of mental disorders — separating "dementia praecox" (schizophrenia) from "manic-depressive insanity." Discovery that general paresis (syphilis) caused mental illness supported the biomedical model. Systematic observation and classification began in earnest.</div>
+              </div>
+            </div>
+            <div class="tl-item">
+              <div class="tl-dot-wrap"><div class="tl-dot"></div><div class="tl-line"></div></div>
+              <div class="tl-content">
+                <div class="tl-year">Late 19th – Early 20th Century</div>
+                <div class="tl-title">Freud & Psychoanalysis</div>
+                <div class="tl-body"><strong>Sigmund Freud</strong> (1856–1939) proposed that unconscious conflicts drive mental disorders. Hypnosis, catharsis, free association, and dream analysis became therapeutic tools. <strong>Charcot</strong> demonstrated that hysteria had psychological origins. The psychodynamic approach fundamentally changed how we understand the mind.</div>
+              </div>
+            </div>
+            <div class="tl-item">
+              <div class="tl-dot-wrap"><div class="tl-dot" style="background:var(--accent2)"></div></div>
+              <div class="tl-content">
+                <div class="tl-year">20th Century – Present</div>
+                <div class="tl-title">Modern Biological & Psychological Science</div>
+                <div class="tl-body">Development of psychotropic medications (chlorpromazine 1952, SSRIs 1980s). Cognitive-behavioral therapy (Beck, Ellis). Neuroscience revolution — brain imaging, genetics, neurotransmitters. Deinstitutionalization movement. DSM (1952 → DSM-5, 2013) and ICD systems formalized. Biopsychosocial model integrates all factors.</div>
+              </div>
+            </div>
+          </div>
+
+          <div class="warning-box">
+            <div class="box-title">Important Figure: Dorothea Dix</div>
+            <span style="color:var(--text);">American activist (1802–1887) who campaigned for humane treatment of the mentally ill after witnessing horrific conditions in Massachusetts jails. Her advocacy led to the establishment of over 30 state hospitals for the mentally ill across the US.</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- ========== APPROACHES PAGE ========== -->
+      <div class="page" id="page-approaches">
+        <div class="section">
+          <div class="section-header">
+            <div class="section-number">3</div>
+            <h2>Approaches to Psychopathology</h2>
+          </div>
+          <div class="prose"><p>Modern psychopathology is explained through multiple theoretical perspectives. No single model explains all disorders — most clinicians use a <strong>biopsychosocial model</strong> that integrates all three major perspectives.</p></div>
+
+          <div class="accordion">
+            <div class="acc-item">
+              <div class="acc-header" onclick="toggleAcc(this)">
+                🧬 Biological Perspective
+                <span class="acc-arrow">▼</span>
+              </div>
+              <div class="acc-body">
+                <p style="margin-bottom:12px;">Focuses on genetic, neurological, and biochemical factors. The biological model views mental disorders as brain diseases.</p>
+                <strong style="color:var(--accent2);display:block;margin-bottom:8px;">Key Components:</strong>
+                <p><strong>Genetics:</strong> Family, twin, and adoption studies reveal heritability. Diathesis (genetic vulnerability) interacts with stress to produce disorders. E.g., concordance rate for schizophrenia in identical twins ~50%.</p>
+                <p><strong>Neurotransmitters:</strong> Imbalances implicated in disorders:<br>
+                — Dopamine excess → schizophrenia<br>
+                — Serotonin deficiency → depression<br>
+                — GABA deficiency → anxiety<br>
+                — Norepinephrine → mood regulation</p>
+                <p><strong>Brain structures:</strong> Amygdala (fear), hippocampus (memory), prefrontal cortex (executive function), HPA axis (stress response)</p>
+                <p><strong>Treatments:</strong> Medications (antidepressants, antipsychotics, anxiolytics), ECT, TMS, neurosurgery</p>
+              </div>
+            </div>
+            <div class="acc-item">
+              <div class="acc-header" onclick="toggleAcc(this)">
+                🧠 Psychodynamic Perspective
+                <span class="acc-arrow">▼</span>
+              </div>
+              <div class="acc-body">
+                <p>Originated with Freud. Focuses on unconscious processes, early childhood experiences, and internal conflicts.</p>
+                <p><strong>Freudian Structure of Mind:</strong> Id (primitive drives), Ego (reality principle), Superego (moral standards)</p>
+                <p><strong>Defense Mechanisms:</strong> Repression, projection, displacement, rationalization, sublimation — unconscious strategies to manage anxiety</p>
+                <p><strong>Psychosexual Stages:</strong> Oral, anal, phallic (Oedipus/Electra), latency, genital — fixation at any stage causes psychopathology</p>
+                <p><strong>Modern Neo-Freudians:</strong> Jung (collective unconscious), Adler (inferiority), Erikson (psychosocial stages), Bowlby (attachment theory)</p>
+                <p><strong>Treatment:</strong> Psychoanalysis, free association, dream interpretation, transference analysis</p>
+              </div>
+            </div>
+            <div class="acc-item">
+              <div class="acc-header" onclick="toggleAcc(this)">
+                🔄 Behavioral Perspective
+                <span class="acc-arrow">▼</span>
+              </div>
+              <div class="acc-body">
+                <p>Focuses on learned behaviors. Abnormal behavior is <em>learned</em> through conditioning and can be <em>unlearned</em>.</p>
+                <p><strong>Classical Conditioning (Pavlov, Watson):</strong> Fear and phobias acquired through conditioned association. Watson's "Little Albert" experiment demonstrated conditioned fear responses.</p>
+                <p><strong>Operant Conditioning (Skinner):</strong> Reinforcement and punishment shape behavior. Maladaptive behaviors maintained by reinforcement (e.g., avoidance reinforces anxiety)</p>
+                <p><strong>Observational Learning (Bandura):</strong> Learning by watching others — vicarious conditioning of fears and behaviors</p>
+                <p><strong>Treatments:</strong> Systematic desensitization, flooding/exposure, token economies, behavior modification</p>
+              </div>
+            </div>
+            <div class="acc-item">
+              <div class="acc-header" onclick="toggleAcc(this)">
+                💭 Cognitive Perspective
+                <span class="acc-arrow">▼</span>
+              </div>
+              <div class="acc-body">
+                <p>Mental disorders arise from maladaptive thoughts, beliefs, and cognitive distortions.</p>
+                <p><strong>Aaron Beck's Cognitive Triad (Depression):</strong><br>
+                — Negative view of self ("I am worthless")<br>
+                — Negative view of the world ("Everything is hopeless")<br>
+                — Negative view of the future ("Things will never improve")</p>
+                <p><strong>Albert Ellis — Rational Emotive Behavior Therapy (REBT):</strong> ABC model — Activating event → Belief → Consequence. Irrational beliefs (musturbation, awfulizing) cause distress</p>
+                <p><strong>Cognitive Distortions:</strong> All-or-nothing thinking, catastrophizing, overgeneralization, personalization, mind reading, emotional reasoning</p>
+                <p><strong>Treatment:</strong> Cognitive Behavioral Therapy (CBT) — identifying and restructuring maladaptive thoughts</p>
+              </div>
+            </div>
+            <div class="acc-item">
+              <div class="acc-header" onclick="toggleAcc(this)">
+                🌍 Sociocultural Perspective
+                <span class="acc-arrow">▼</span>
+              </div>
+              <div class="acc-body">
+                <p>Mental disorders are shaped by social, cultural, and environmental factors.</p>
+                <p><strong>Social Causation Hypothesis:</strong> Lower socioeconomic status → greater stress → higher rates of mental disorder</p>
+                <p><strong>Social Selection/Drift:</strong> Mental illness causes downward social mobility</p>
+                <p><strong>Cultural Factors:</strong> Stigma, gender roles, minority stress (discrimination → psychological distress), acculturation stress</p>
+                <p><strong>Culture-Bound Syndromes:</strong> Disorders unique to specific cultures — Koro (Southeast Asia: fear of genitals retracting), Ataque de nervios (Latino: uncontrollable outburst), Hikikomori (Japan: extreme social withdrawal)</p>
+                <p><strong>Treatment:</strong> Group therapy, community mental health, culturally adapted CBT, family therapy</p>
+              </div>
+            </div>
+            <div class="acc-item">
+              <div class="acc-header" onclick="toggleAcc(this)">
+                ⚡ Diathesis-Stress Model
+                <span class="acc-arrow">▼</span>
+              </div>
+              <div class="acc-body">
+                <p>The most widely accepted integrative model. <strong>Diathesis</strong> (vulnerability) + <strong>Stress</strong> (environmental triggers) = Disorder</p>
+                <p>A person may have a biological or psychological predisposition (diathesis), but the disorder only manifests when exposed to sufficient environmental stress.</p>
+                <p><strong>Example:</strong> A person with a genetic vulnerability to depression may only develop MDD after experiencing significant life stressors (divorce, job loss).</p>
+                <p><strong>Protective Factors</strong> can buffer against stress: social support, resilience, coping skills, access to healthcare</p>
+                <p>This model explains why not everyone exposed to trauma develops PTSD, or why not everyone with a family history of schizophrenia develops the disorder.</p>
+              </div>
+            </div>
+          </div>
+
+          <h3 style="color:var(--heading);font-size:18px;margin:28px 0 14px;">Biopsychosocial Model Summary</h3>
+          <div class="table-wrap">
+            <table>
+              <tr><th>Level</th><th>Factors</th><th>Examples</th></tr>
+              <tr><td><span class="highlight">Biological</span></td><td>Genes, brain chemistry, neurology</td><td>Dopamine dysregulation, HPA axis, genetics</td></tr>
+              <tr><td><span class="highlight">Psychological</span></td><td>Thoughts, emotions, behaviors, early experiences</td><td>Cognitive distortions, trauma, attachment style</td></tr>
+              <tr><td><span class="highlight">Social/Cultural</span></td><td>Relationships, culture, socioeconomic status</td><td>Poverty, stigma, family dysfunction, discrimination</td></tr>
+            </table>
+          </div>
+        </div>
+      </div>
+
+      <!-- ========== HISTORY TAKING & MSE ========== -->
+      <div class="page" id="page-histmse">
+        <div class="section">
+          <div class="section-header">
+            <div class="section-number">4</div>
+            <h2>History Taking & Mental State Examination</h2>
+          </div>
+          <div class="prose"><p>Clinical assessment is the foundation of diagnosis and treatment planning. It involves systematically gathering information about the patient's psychiatric history and current mental state.</p></div>
+
+          <h3 style="color:var(--heading);font-size:18px;margin:24px 0 14px;">Psychiatric History Taking</h3>
+          <div class="table-wrap">
+            <table>
+              <tr><th>Component</th><th>What to Assess</th></tr>
+              <tr><td><strong>Chief Complaint (CC)</strong></td><td>The patient's primary presenting problem in their own words</td></tr>
+              <tr><td><strong>History of Presenting Illness (HPI)</strong></td><td>Onset, duration, severity, precipitating factors, course, previous episodes</td></tr>
+              <tr><td><strong>Past Psychiatric History</strong></td><td>Previous diagnoses, hospitalizations, suicide attempts, treatments, response to medications</td></tr>
+              <tr><td><strong>Past Medical History</strong></td><td>Medical conditions, medications, allergies, surgeries — medical causes of psychiatric symptoms</td></tr>
+              <tr><td><strong>Family History</strong></td><td>Psychiatric disorders in first/second-degree relatives; hereditary risk factors</td></tr>
+              <tr><td><strong>Personal History</strong></td><td>Birth, development milestones, childhood abuse, education, relationships, occupational history</td></tr>
+              <tr><td><strong>Substance Use History</strong></td><td>Alcohol, drugs — type, quantity, frequency, age of onset, last use</td></tr>
+              <tr><td><strong>Forensic History</strong></td><td>Legal issues, violence, arrests — risk assessment</td></tr>
+              <tr><td><strong>Premorbid Personality</strong></td><td>What the patient was like before illness — personality traits, functioning level</td></tr>
+              <tr><td><strong>Social History</strong></td><td>Living situation, support systems, cultural/religious background, stressors</td></tr>
+            </table>
+          </div>
+
+          <div class="info-box">
+            <div class="box-title">Mnemonic: MSEFORM</div>
+            <strong>M</strong>ood — <strong>S</strong>peech — <strong>E</strong>motion — <strong>F</strong>orm of thought — <strong>O</strong>rientations — <strong>R</strong>eality — <strong>M</strong>emory/Cognition
+          </div>
+
+          <h3 style="color:var(--heading);font-size:18px;margin:28px 0 14px;">Mental State Examination (MSE)</h3>
+          <div class="prose"><p>The MSE is a structured assessment of the patient's current mental functioning. Think of it as a "snapshot" of the patient's mental state at the time of examination.</p></div>
+
+          <div class="mse-grid">
+            <div class="mse-card">
+              <div class="mse-area">1. Appearance</div>
+              <div class="mse-items">Dress, hygiene, grooming, apparent age vs. actual age, eye contact, physical characteristics, gait, psychomotor activity</div>
+            </div>
+            <div class="mse-card">
+              <div class="mse-area">2. Behavior</div>
+              <div class="mse-items">Psychomotor agitation or retardation, mannerisms, tics, stereotypies, attitude toward examiner (cooperative, guarded, hostile, seductive)</div>
+            </div>
+            <div class="mse-card">
+              <div class="mse-area">3. Speech</div>
+              <div class="mse-items">Rate (fast/slow), volume (loud/soft), quantity (pressured, poverty), fluency, spontaneity, prosody</div>
+            </div>
+            <div class="mse-card">
+              <div class="mse-area">4. Mood & Affect</div>
+              <div class="mse-items"><strong>Mood</strong> = subjective (patient's report): euthymic, depressed, elevated, dysphoric, anxious<br><strong>Affect</strong> = objective (observed): flat, blunted, restricted, labile, congruent/incongruent</div>
+            </div>
+            <div class="mse-card">
+              <div class="mse-area">5. Thought Form</div>
+              <div class="mse-items">Goal-directed vs. disorganized. Loosening of associations, flight of ideas, tangential, circumstantial, thought blocking, perseveration, neologisms</div>
+            </div>
+            <div class="mse-card">
+              <div class="mse-area">6. Thought Content</div>
+              <div class="mse-items">Delusions (fixed false beliefs), obsessions, phobias, suicidal/homicidal ideation, ideas of reference, thought insertion/withdrawal/broadcasting</div>
+            </div>
+            <div class="mse-card">
+              <div class="mse-area">7. Perception</div>
+              <div class="mse-items">Hallucinations (auditory, visual, olfactory, tactile, gustatory), illusions, derealization, depersonalization</div>
+            </div>
+            <div class="mse-card">
+              <div class="mse-area">8. Cognition</div>
+              <div class="mse-items">Orientation (person, place, time, situation), attention/concentration, memory (immediate, recent, remote), abstract thinking, fund of knowledge</div>
+            </div>
+            <div class="mse-card">
+              <div class="mse-area">9. Insight & Judgment</div>
+              <div class="mse-items"><strong>Insight</strong> = awareness of illness (full, partial, none)<br><strong>Judgment</strong> = ability to make appropriate decisions</div>
+            </div>
+          </div>
+
+          <div class="tip-box" style="margin-top:20px;">
+            <div class="box-title">Affect Terminology</div>
+            <span style="color:var(--text);">
+            <strong>Flat affect:</strong> virtually no emotional expression<br>
+            <strong>Blunted affect:</strong> significantly diminished, but some present<br>
+            <strong>Restricted affect:</strong> mild reduction in range<br>
+            <strong>Labile affect:</strong> rapidly shifting between extremes<br>
+            <strong>Incongruent affect:</strong> affect doesn't match thought content (laughing while discussing death)
+            </span>
+          </div>
+        </div>
+      </div>
+
+      <!-- ========== DSM-5 PAGE ========== -->
+      <div class="page" id="page-dsm">
+        <div class="section">
+          <div class="section-header">
+            <div class="section-number">5</div>
+            <h2>DSM-5 Classification</h2>
+          </div>
+          <div class="prose"><p>The <strong>Diagnostic and Statistical Manual of Mental Disorders, 5th Edition (DSM-5)</strong>, published by the American Psychiatric Association in 2013, is the primary classification system used in the United States and much of the world.</p></div>
+
+          <div class="grid">
+            <div class="card" style="border-color:rgba(124,110,240,0.3);">
+              <div class="card-title" style="color:var(--accent);">Definition of Mental Disorder (DSM-5)</div>
+              <div class="card-desc">A syndrome characterized by clinically significant disturbance in an individual's cognition, emotion regulation, or behavior that reflects a dysfunction in the psychological, biological, or developmental processes underlying mental functioning. Associated with significant distress or disability.</div>
+            </div>
+            <div class="card">
+              <div class="card-title">Key Changes from DSM-IV</div>
+              <div class="card-desc">• Eliminated the multiaxial system (Axes I–V replaced by dimensional approach)<br>• Added dimensional ratings for symptom severity<br>• Reorganized chapter structure<br>• New categories: Disruptive Mood Dysregulation Disorder, Hoarding Disorder<br>• Autism spectrum combined into one category</div>
+            </div>
+          </div>
+
+          <h3 style="color:var(--heading);font-size:18px;margin:28px 0 14px;">DSM-5 Major Disorder Categories</h3>
+          <div class="table-wrap">
+            <table>
+              <tr><th>Category</th><th>Examples</th></tr>
+              <tr><td>Neurodevelopmental Disorders</td><td>ASD, ADHD, Intellectual Disability, Learning Disorders</td></tr>
+              <tr><td>Schizophrenia Spectrum</td><td>Schizophrenia, Schizoaffective, Brief Psychotic, Delusional Disorder</td></tr>
+              <tr><td>Bipolar & Related Disorders</td><td>Bipolar I, Bipolar II, Cyclothymia</td></tr>
+              <tr><td>Depressive Disorders</td><td>MDD, Persistent Depressive Disorder, PMDD, DMDD</td></tr>
+              <tr><td>Anxiety Disorders</td><td>GAD, Panic Disorder, Social Anxiety, Specific Phobia, Agoraphobia</td></tr>
+              <tr><td>OCD & Related</td><td>OCD, Body Dysmorphic Disorder, Hoarding, Trichotillomania, Excoriation</td></tr>
+              <tr><td>Trauma & Stressor-Related</td><td>PTSD, Acute Stress, Adjustment Disorders, RAD, DSED</td></tr>
+              <tr><td>Dissociative Disorders</td><td>DID, Dissociative Amnesia, Depersonalization/Derealization</td></tr>
+              <tr><td>Somatic Symptom & Related</td><td>Somatic Symptom Disorder, Illness Anxiety, Conversion (FND), Factitious</td></tr>
+              <tr><td>Feeding & Eating Disorders</td><td>Anorexia Nervosa, Bulimia, Binge Eating Disorder, ARFID, Pica</td></tr>
+              <tr><td>Substance-Related & Addictive</td><td>Alcohol, Opioid, Stimulant, Cannabis, Tobacco Use Disorders; Gambling</td></tr>
+              <tr><td>Neurocognitive Disorders</td><td>Delirium, Major/Mild NCD (due to Alzheimer's, TBI, HIV, etc.)</td></tr>
+              <tr><td>Personality Disorders</td><td>Paranoid, Schizoid, Antisocial, Borderline, Narcissistic, Avoidant, OCD-P</td></tr>
+            </table>
+          </div>
+
+          <h3 style="color:var(--heading);font-size:18px;margin:28px 0 14px;">DSM-5 Diagnostic Process</h3>
+          <div class="info-box">
+            <div class="box-title">Steps in DSM-5 Diagnosis</div>
+            <strong>Step 1:</strong> Identify the presenting symptoms and signs<br>
+            <strong>Step 2:</strong> Rule out medical causes and substance effects<br>
+            <strong>Step 3:</strong> Match to diagnostic criteria (threshold: specific number of symptoms, duration, onset criteria)<br>
+            <strong>Step 4:</strong> Assess severity (mild, moderate, severe)<br>
+            <strong>Step 5:</strong> Use specifiers (e.g., "with anxious distress," "in partial remission")<br>
+            <strong>Step 6:</strong> Consider differential diagnosis — rule out other conditions
+          </div>
+
+          <div class="tip-box">
+            <div class="box-title">Reliability & Validity in Classification</div>
+            <span style="color:var(--text);">
+            <strong>Reliability:</strong> consistency of diagnosis across clinicians (inter-rater reliability)<br>
+            <strong>Validity:</strong> the degree to which a diagnosis actually captures a real, distinct condition<br>
+            <strong>Comorbidity:</strong> presence of two or more disorders simultaneously (extremely common — ~60% of those with one disorder have another)
+            </span>
+          </div>
+        </div>
+      </div>
+
+      <!-- ========== ICD-10 PAGE ========== -->
+      <div class="page" id="page-icd">
+        <div class="section">
+          <div class="section-header">
+            <div class="section-number">6</div>
+            <h2>ICD-10 Classification</h2>
+          </div>
+          <div class="prose"><p>The <strong>International Classification of Diseases, 10th Revision (ICD-10)</strong>, published by the World Health Organization (WHO, 2016), is the global standard for classifying all diseases, including mental disorders. Chapter V (F00–F99) covers mental and behavioral disorders.</p></div>
+
+          <div class="compare-grid">
+            <div class="compare-col">
+              <div class="compare-col-title dsm">DSM-5 (APA)</div>
+              <div class="compare-row"><div class="compare-label">Publisher</div>American Psychiatric Association</div>
+              <div class="compare-row"><div class="compare-label">Coverage</div>Mental disorders only</div>
+              <div class="compare-row"><div class="compare-label">Use</div>Primarily USA, clinical research</div>
+              <div class="compare-row"><div class="compare-label">Approach</div>Categorical with dimensional specifiers</div>
+              <div class="compare-row"><div class="compare-label">Axes</div>Single-axis (eliminated multiaxial)</div>
+              <div class="compare-row"><div class="compare-label">Coding</div>Numerical codes</div>
+            </div>
+            <div class="compare-col">
+              <div class="compare-col-title icd">ICD-10 (WHO)</div>
+              <div class="compare-row"><div class="compare-label">Publisher</div>World Health Organization</div>
+              <div class="compare-row"><div class="compare-label">Coverage</div>All diseases (Chapter V = mental disorders)</div>
+              <div class="compare-row"><div class="compare-label">Use</div>International, over 100 countries</div>
+              <div class="compare-row"><div class="compare-label">Approach</div>Categorical with clinical descriptions</div>
+              <div class="compare-row"><div class="compare-label">Axes</div>Multiaxial version available</div>
+              <div class="compare-row"><div class="compare-label">Coding</div>Alphanumeric (F00–F99 for mental disorders)</div>
+            </div>
+          </div>
+
+          <h3 style="color:var(--heading);font-size:18px;margin:28px 0 14px;">ICD-10 Chapter V — Mental & Behavioral Disorders (F00–F99)</h3>
+          <div class="table-wrap">
+            <table>
+              <tr><th>Code Range</th><th>Category</th><th>Examples</th></tr>
+              <tr><td><span class="tag green" style="font-size:11px;">F00–F09</span></td><td>Organic mental disorders</td><td>Dementia (Alzheimer's, vascular), Delirium</td></tr>
+              <tr><td><span class="tag accent" style="font-size:11px;">F10–F19</span></td><td>Substance use disorders</td><td>Alcohol, opioid, cannabis, cocaine dependence</td></tr>
+              <tr><td><span class="tag" style="font-size:11px;">F20–F29</span></td><td>Schizophrenia spectrum</td><td>Schizophrenia, schizoaffective, delusional disorder</td></tr>
+              <tr><td><span class="tag" style="font-size:11px;">F30–F39</span></td><td>Mood (affective) disorders</td><td>Bipolar disorder, depressive episodes, dysthymia</td></tr>
+              <tr><td><span class="tag green" style="font-size:11px;">F40–F48</span></td><td>Neurotic, stress-related, somatoform</td><td>Phobias, OCD, PTSD, somatization disorder</td></tr>
+              <tr><td><span class="tag" style="font-size:11px;">F50–F59</span></td><td>Behavioral syndromes</td><td>Eating disorders, sleep disorders, sexual dysfunction</td></tr>
+              <tr><td><span class="tag accent" style="font-size:11px;">F60–F69</span></td><td>Personality & behavior disorders</td><td>Paranoid, antisocial, borderline, narcissistic PD</td></tr>
+              <tr><td><span class="tag" style="font-size:11px;">F70–F79</span></td><td>Intellectual disability</td><td>Mild, moderate, severe, profound ID</td></tr>
+              <tr><td><span class="tag green" style="font-size:11px;">F80–F89</span></td><td>Developmental disorders</td><td>Autism, specific learning disorders, speech disorders</td></tr>
+              <tr><td><span class="tag" style="font-size:11px;">F90–F98</span></td><td>Childhood & adolescent disorders</td><td>ADHD, conduct disorder, enuresis, tic disorders</td></tr>
+            </table>
+          </div>
+        </div>
+      </div>
+
+      <!-- ========== ORGANIC DISORDERS ========== -->
+      <div class="page" id="page-organic">
+        <div class="section">
+          <div class="section-header">
+            <div class="section-number">7</div>
+            <h2>Organic Disorders (Neurocognitive Disorders)</h2>
+          </div>
+          <div class="prose"><p>Organic disorders (ICD-10: F00–F09; DSM-5: Neurocognitive Disorders) are mental disorders caused by identifiable <strong>biological brain dysfunction</strong> — structural, genetic, or metabolic. They include delirium and the dementias.</p></div>
+
+          <div class="warning-box">
+            <div class="box-title">Always Rule Out Organic Causes First</div>
+            <span style="color:var(--text);">A cardinal principle: before diagnosing any functional psychiatric disorder, medical/organic causes must be excluded. Many medical conditions can present with psychiatric symptoms.</span>
+          </div>
+
+          <h3 style="color:var(--heading);font-size:18px;margin:24px 0 14px;">Delirium</h3>
+          <div class="table-wrap">
+            <table>
+              <tr><th>Feature</th><th>Description</th></tr>
+              <tr><td><strong>Core feature</strong></td><td>Acute disturbance in attention and awareness with reduced ability to focus, sustain, or shift attention</td></tr>
+              <tr><td><strong>Onset</strong></td><td>Rapid (hours to days), fluctuates over 24 hours (worse at night — "sundowning")</td></tr>
+              <tr><td><strong>Course</strong></td><td>Acute, typically reversible if cause treated</td></tr>
+              <tr><td><strong>Cognitive changes</strong></td><td>Disorientation, memory impairment, language disturbance, perceptual disturbances (hallucinations — especially visual)</td></tr>
+              <tr><td><strong>Causes (AEIOU TIPS)</strong></td><td>Alcohol withdrawal, Epilepsy, Insulin (hypoglycemia), Overdose, Uremia — Trauma, Infection, Psychiatric, Stroke</td></tr>
+              <tr><td><strong>DSM-5 types</strong></td><td>Hyperactive (agitated, hallucinating), Hypoactive (withdrawn, quiet — often missed), Mixed</td></tr>
+            </table>
+          </div>
+
+          <h3 style="color:var(--heading);font-size:18px;margin:28px 0 14px;">Major Neurocognitive Disorders (Dementia)</h3>
+          <div class="prose"><p>Progressive, typically irreversible decline in cognitive functioning severe enough to interfere with daily life. Memory is usually (but not always) the first function affected.</p></div>
+
+          <div class="accordion">
+            <div class="acc-item">
+              <div class="acc-header" onclick="toggleAcc(this)">
+                Alzheimer's Disease (Most Common — 60–80% of cases)
+                <span class="acc-arrow">▼</span>
+              </div>
+              <div class="acc-body">
+                <p><strong>Pathology:</strong> Amyloid plaques (beta-amyloid deposits) and neurofibrillary tangles (tau protein) in the brain, particularly hippocampus initially</p>
+                <p><strong>Onset:</strong> Usually after 65; early-onset can occur in 40s–50s (associated with APOE-4 gene, chromosome 21 — Down syndrome risk)</p>
+                <p><strong>Stages:</strong> Mild (memory lapses, word-finding problems) → Moderate (disorientation, personality changes, behavioral disturbances) → Severe (loss of basic functions, total dependence)</p>
+                <p><strong>Treatment:</strong> No cure. Cholinesterase inhibitors (donepezil, rivastigmine), memantine for moderate-severe. Behavioral management.</p>
+              </div>
+            </div>
+            <div class="acc-item">
+              <div class="acc-header" onclick="toggleAcc(this)">
+                Vascular Dementia (2nd most common)
+                <span class="acc-arrow">▼</span>
+              </div>
+              <div class="acc-body">
+                <p>Caused by cerebrovascular disease (strokes, mini-strokes). Stepwise deterioration (worsens after each stroke). Focal neurological signs present. Cognitive profile varies by location of infarcts. Risk factors: hypertension, diabetes, smoking, heart disease.</p>
+              </div>
+            </div>
+            <div class="acc-item">
+              <div class="acc-header" onclick="toggleAcc(this)">
+                Other Types of Dementia
+                <span class="acc-arrow">▼</span>
+              </div>
+              <div class="acc-body">
+                <p><strong>Lewy Body Dementia:</strong> Visual hallucinations, Parkinsonism features, fluctuating cognition, REM sleep behavior disorder. Abnormal alpha-synuclein deposits.</p>
+                <p><strong>Frontotemporal Dementia (Pick's Disease):</strong> Personality changes, social disinhibition, executive function loss, language problems. Onset typically younger (45–65). Frontal and temporal lobe atrophy.</p>
+                <p><strong>HIV-associated Neurocognitive Disorder</strong><br>
+                <strong>Parkinson's Disease Dementia</strong><br>
+                <strong>Traumatic Brain Injury (TBI)</strong> — CTE (Chronic Traumatic Encephalopathy) in athletes</p>
+              </div>
+            </div>
+          </div>
+
+          <h3 style="color:var(--heading);font-size:18px;margin:28px 0 14px;">Delirium vs. Dementia Comparison</h3>
+          <div class="table-wrap">
+            <table>
+              <tr><th>Feature</th><th>Delirium</th><th>Dementia</th></tr>
+              <tr><td>Onset</td><td>Acute (hours/days)</td><td>Insidious (months/years)</td></tr>
+              <tr><td>Course</td><td>Fluctuating, reversible</td><td>Progressive, irreversible</td></tr>
+              <tr><td>Consciousness</td><td>Impaired, clouded</td><td>Usually clear until late</td></tr>
+              <tr><td>Attention</td><td>Severely impaired</td><td>Relatively preserved early</td></tr>
+              <tr><td>Hallucinations</td><td>Common (visual)</td><td>Less common (except LBD)</td></tr>
+              <tr><td>Cause</td><td>Identifiable medical cause</td><td>Neurodegenerative/vascular</td></tr>
+            </table>
+          </div>
+        </div>
+      </div>
+
+      <!-- ========== ANXIETY PAGE ========== -->
+      <div class="page" id="page-anxiety">
+        <div class="section">
+          <div class="section-header">
+            <div class="section-number">8</div>
+            <h2>Anxiety Disorders & Somatoform Disorders</h2>
+          </div>
+          <div class="prose"><p>Anxiety disorders are the most prevalent mental disorders globally. They share features of excessive fear and anxiety and related behavioral disturbances. Fear is an emotional response to real or perceived imminent threat; anxiety is anticipation of future threat.</p></div>
+
+          <h3 style="color:var(--heading);font-size:18px;margin:24px 0 14px;">Anxiety Disorders</h3>
+          <div class="accordion">
+            <div class="acc-item">
+              <div class="acc-header" onclick="toggleAcc(this)">
+                Generalized Anxiety Disorder (GAD)
+                <span class="acc-arrow">▼</span>
+              </div>
+              <div class="acc-body">
+                <p><strong>Core feature:</strong> Excessive, uncontrollable worry about multiple topics for ≥6 months</p>
+                <p><strong>DSM-5 criteria:</strong> 3+ of: restlessness, fatigue, concentration difficulty, irritability, muscle tension, sleep disturbance</p>
+                <p><strong>Prevalence:</strong> ~3% lifetime; twice as common in women; chronic course</p>
+                <p><strong>Neurobiology:</strong> GABA deficiency, amygdala hyperactivity, HPA axis dysregulation</p>
+                <p><strong>Treatment:</strong> CBT (most effective), SSRIs/SNRIs, buspirone, benzodiazepines (short-term)</p>
+              </div>
+            </div>
+            <div class="acc-item">
+              <div class="acc-header" onclick="toggleAcc(this)">
+                Panic Disorder
+                <span class="acc-arrow">▼</span>
+              </div>
+              <div class="acc-body">
+                <p><strong>Panic attack:</strong> Abrupt surge of intense fear peaking within minutes. Symptoms include palpitations, sweating, trembling, shortness of breath, chest pain, dizziness, depersonalization, fear of dying, fear of losing control.</p>
+                <p><strong>Panic Disorder:</strong> Recurrent unexpected panic attacks + persistent concern about future attacks + maladaptive behavioral change (avoidance) for ≥1 month</p>
+                <p><strong>Agoraphobia:</strong> Fear/avoidance of situations where escape might be difficult (public transport, crowds, being outside alone). Can develop as complication of panic disorder.</p>
+                <p><strong>Biological:</strong> Locus coeruleus (norepinephrine), CO2 hypersensitivity, genetic vulnerability</p>
+                <p><strong>Treatment:</strong> Interoceptive exposure + CBT, SSRIs/SNRIs, benzodiazepines for acute attacks</p>
+              </div>
+            </div>
+            <div class="acc-item">
+              <div class="acc-header" onclick="toggleAcc(this)">
+                Specific Phobias & Social Anxiety Disorder
+                <span class="acc-arrow">▼</span>
+              </div>
+              <div class="acc-body">
+                <p><strong>Specific Phobia:</strong> Persistent, excessive fear of a specific object/situation (≥6 months). Types: Animal, Natural environment (heights, storms), Blood-Injection-Injury (BII — fainting due to vasovagal response), Situational (elevators, flying), Other. Exposure triggers immediate fear/panic. Person recognizes fear is disproportionate.</p>
+                <p><strong>Social Anxiety Disorder (Social Phobia):</strong> Fear of one or more social situations where one may be scrutinized by others. Fear of negative evaluation, humiliation, embarrassment. Common situations: public speaking, eating in front of others, meeting new people. Must significantly impair functioning.</p>
+                <p><strong>Treatment:</strong> Systematic desensitization, exposure therapy (gold standard), CBT, SSRIs for social anxiety</p>
+              </div>
+            </div>
+            <div class="acc-item">
+              <div class="acc-header" onclick="toggleAcc(this)">
+                OCD (Obsessive-Compulsive Disorder)
+                <span class="acc-arrow">▼</span>
+              </div>
+              <div class="acc-body">
+                <p><strong>Obsessions:</strong> Recurrent, persistent, intrusive thoughts, urges, or images (contamination, harm, symmetry, forbidden thoughts) — cause marked anxiety</p>
+                <p><strong>Compulsions:</strong> Repetitive behaviors/mental acts performed to reduce anxiety caused by obsessions (washing, checking, counting, ordering) — not pleasurable, excessive</p>
+                <p><strong>Neurobiology:</strong> Cortico-striato-thalamo-cortical (CSTC) circuit dysfunction; serotonin dysregulation; OFC hyperactivity</p>
+                <p><strong>DSM-5 specifiers:</strong> With good/fair insight, poor insight, absent insight/delusional beliefs</p>
+                <p><strong>Treatment:</strong> ERP (Exposure and Response Prevention) — gold standard, SSRIs (high doses), clomipramine</p>
+              </div>
+            </div>
+            <div class="acc-item">
+              <div class="acc-header" onclick="toggleAcc(this)">
+                PTSD & Acute Stress Disorder
+                <span class="acc-arrow">▼</span>
+              </div>
+              <div class="acc-body">
+                <p><strong>PTSD DSM-5 Criteria:</strong> Exposure to actual/threatened death, serious injury, or sexual violence (directly, witnessing, learning about, or repeated exposure via work). Presence of:</p>
+                <p>• <strong>Intrusion symptoms:</strong> flashbacks, nightmares, intrusive memories<br>
+                • <strong>Avoidance:</strong> of trauma-related stimuli<br>
+                • <strong>Negative cognitions/mood:</strong> distorted blame, negative emotional states, anhedonia<br>
+                • <strong>Hyperarousal:</strong> hypervigilance, sleep disturbance, angry outbursts, reckless behavior</p>
+                <p>Duration >1 month. Acute Stress Disorder: same symptoms 3 days–1 month after trauma.</p>
+                <p><strong>Risk factors:</strong> Severity of trauma, pre-existing anxiety, lack of social support, female sex</p>
+                <p><strong>Treatment:</strong> Trauma-focused CBT, EMDR, SSRIs/SNRIs, prazosin for nightmares</p>
+              </div>
+            </div>
+          </div>
+
+          <hr class="divider">
+          <h3 style="color:var(--heading);font-size:18px;margin:0 0 14px;">Somatoform Disorders (DSM-5: Somatic Symptom & Related Disorders)</h3>
+          <div class="prose"><p>These disorders involve physical symptoms that cannot be fully explained by a medical condition. In DSM-5, the focus shifted from "medically unexplained" to <em>disproportionate thoughts, feelings, and behaviors</em> about symptoms.</p></div>
+
+          <div class="table-wrap">
+            <table>
+              <tr><th>Disorder</th><th>Key Feature</th><th>ICD-10 Code</th></tr>
+              <tr><td><strong>Somatic Symptom Disorder</strong></td><td>≥1 somatic symptom with excessive thoughts/feelings/behaviors; ≥6 months. Replaces somatization disorder.</td><td>F45.0</td></tr>
+              <tr><td><strong>Illness Anxiety Disorder</strong></td><td>Preoccupation with having/acquiring serious illness despite minimal or no symptoms. Replaces hypochondriasis.</td><td>F45.2</td></tr>
+              <tr><td><strong>Conversion Disorder (FND)</strong></td><td>Neurological symptoms (paralysis, blindness, seizures) without neurological disease. "La belle indifférence" (indifference to symptoms).</td><td>F44</td></tr>
+              <tr><td><strong>Factitious Disorder</strong></td><td>Intentional falsification of symptoms; seeking sick role (not for external gain). Munchausen syndrome = severe form.</td><td>F68.1</td></tr>
+              <tr><td><strong>Psychological Factors Affecting Medical Conditions</strong></td><td>Psychological factors that adversely affect a medical condition.</td><td>F54</td></tr>
+            </table>
+          </div>
+        </div>
+      </div>
+
+      <!-- ========== MOOD DISORDERS ========== -->
+      <div class="page" id="page-mood">
+        <div class="section">
+          <div class="section-header">
+            <div class="section-number">9</div>
+            <h2>Mood Disorders & Suicide</h2>
+          </div>
+          <div class="prose"><p>Mood disorders involve pervasive disturbances in emotional state that interfere with functioning. They are among the leading causes of disability worldwide (WHO). The major categories are <strong>depressive disorders</strong> and <strong>bipolar spectrum disorders</strong>.</p></div>
+
+          <h3 style="color:var(--heading);font-size:18px;margin:24px 0 14px;">Major Depressive Disorder (MDD)</h3>
+          <div class="info-box">
+            <div class="box-title">DSM-5 Criteria: MDD</div>
+            ≥5 symptoms during same 2-week period (must include depressed mood OR anhedonia):<br>
+            <strong>SIG E CAPS</strong> — Sleep ↓ or ↑, Interest ↓ (anhedonia), Guilt/worthlessness, Energy ↓, Concentration ↓, Appetite change, Psychomotor agitation/retardation, Suicidal ideation
+          </div>
+          <div class="prose">
+            <p><strong>Prevalence:</strong> ~17% lifetime; twice as common in women. Peak onset: 20s–30s. <strong>Specifiers:</strong> With melancholic features, atypical features, psychotic features, anxious distress, peripartum onset, seasonal pattern.</p>
+            <p><strong>Biological factors:</strong> Monoamine hypothesis (serotonin, norepinephrine, dopamine deficiency); HPA axis hyperactivity; amygdala overactivity; hippocampal volume loss</p>
+            <p><strong>Psychological factors:</strong> Beck's negative triad, learned helplessness (Seligman), negative attributional style, early loss/trauma</p>
+            <p><strong>Treatment:</strong> SSRIs (1st line), SNRIs, TCAs, MAOIs, CBT, IPT, ECT for severe/refractory, TMS, ketamine for treatment-resistant</p>
+          </div>
+
+          <h3 style="color:var(--heading);font-size:18px;margin:24px 0 14px;">Bipolar Spectrum Disorders</h3>
+          <div class="accordion">
+            <div class="acc-item">
+              <div class="acc-header" onclick="toggleAcc(this)">
+                Manic Episode (Core to Bipolar I)
+                <span class="acc-arrow">▼</span>
+              </div>
+              <div class="acc-body">
+                <p><strong>Manic Episode:</strong> Distinct period of abnormally elevated, expansive, or irritable mood + increased activity/energy lasting ≥1 week (or any duration if hospitalization needed)</p>
+                <p><strong>DIG FAST:</strong> Distractibility, Impulsivity/Indiscretion, Grandiosity, Flight of ideas, Activity ↑ (goal-directed), Sleep need ↓, Talkativeness (pressured speech)</p>
+                <p>Severe enough to cause marked impairment; may include psychotic features</p>
+              </div>
+            </div>
+            <div class="acc-item">
+              <div class="acc-header" onclick="toggleAcc(this)">
+                Bipolar I, II, Cyclothymia
+                <span class="acc-arrow">▼</span>
+              </div>
+              <div class="acc-body">
+                <p><strong>Bipolar I:</strong> ≥1 manic episode (depressive episodes common but not required). Episodes may be with psychotic features. Onset typically early 20s. Lifetime prevalence ~1%.</p>
+                <p><strong>Bipolar II:</strong> ≥1 hypomanic episode (4–7 days, less severe than mania, no hospitalization) + ≥1 major depressive episode. No full manic episodes.</p>
+                <p><strong>Cyclothymia:</strong> ≥2 years of hypomanic symptoms and depressive symptoms that don't meet full criteria for either. Chronic but less severe.</p>
+                <p><strong>Treatment:</strong> Mood stabilizers (lithium — gold standard, valproate, lamotrigine), atypical antipsychotics (quetiapine, olanzapine), CBT, psychoeducation</p>
+              </div>
+            </div>
+          </div>
+
+          <hr class="divider">
+          <h3 style="color:var(--heading);font-size:18px;margin:0 0 16px;">Suicide</h3>
+          <div class="prose">
+            <p>Suicide is the <em>10th leading cause of death</em> globally. Nearly all suicides occur in the context of a mental disorder, most commonly depression, bipolar disorder, schizophrenia, and substance use disorders.</p>
+          </div>
+
+          <div class="table-wrap">
+            <table>
+              <tr><th>Term</th><th>Definition</th></tr>
+              <tr><td><strong>Suicidal ideation</strong></td><td>Thoughts about suicide — passive ("I wish I were dead") or active (specific plan)</td></tr>
+              <tr><td><strong>Suicidal intent</strong></td><td>The degree of expectation or determination to carry out the suicidal act</td></tr>
+              <tr><td><strong>Suicidal plan</strong></td><td>Specific method, time, place identified — increases risk substantially</td></tr>
+              <tr><td><strong>Suicide attempt</strong></td><td>A non-fatal self-directed injurious behavior with intent to die</td></tr>
+              <tr><td><strong>Suicide</strong></td><td>Death caused by self-directed injurious behavior with any intent to die</td></tr>
+            </table>
+          </div>
+
+          <div class="warning-box" style="margin-top:16px;">
+            <div class="box-title">Risk Factors for Suicide</div>
+            <span style="color:var(--text);">
+            <strong>High risk:</strong> Previous attempt (strongest predictor), hopelessness, current plan/intent, access to lethal means, severe depression, psychosis, substance intoxication, recent loss<br>
+            <strong>Protective factors:</strong> Social support, religiosity, children at home, effective mental health treatment, positive coping skills, reason for living
+            </span>
+          </div>
+
+          <div class="info-box" style="margin-top:12px;">
+            <div class="box-title">Shneidman's Cubic Model of Suicide</div>
+            Three dimensions: <strong>Pain</strong> (psychological) × <strong>Perturbation</strong> (agitation/disturbed state) × <strong>Press</strong> (external stressors). Maximum on all three = highest suicide risk. Also: <strong>Psychache</strong> — unbearable psychological pain as the core driver of suicide.
+          </div>
+        </div>
+      </div>
+
+      <!-- ========== PSYCHOTIC DISORDERS ========== -->
+      <div class="page" id="page-psychotic">
+        <div class="section">
+          <div class="section-header">
+            <div class="section-number">10</div>
+            <h2>Psychotic Disorders</h2>
+          </div>
+          <div class="prose"><p>Psychotic disorders involve profound distortions in thought, perception, and reality testing. <strong>Schizophrenia</strong> is the paradigmatic psychotic disorder, characterized by positive, negative, and cognitive symptoms.</p></div>
+
+          <div class="grid">
+            <div class="card" style="border-color:rgba(124,110,240,0.3);">
+              <div class="card-title" style="color:var(--accent);">Positive Symptoms</div>
+              <div class="card-desc">Excesses or distortions of normal function:<br>• <strong>Hallucinations</strong> (auditory most common in schizophrenia — "voices")<br>• <strong>Delusions</strong> (fixed false beliefs: persecution, reference, grandeur, control, jealousy, somatic)<br>• Disorganized speech (loosening of associations, word salad, neologisms)<br>• Disorganized or catatonic behavior</div>
+            </div>
+            <div class="card" style="border-color:rgba(90,200,168,0.3);">
+              <div class="card-title" style="color:var(--accent2);">Negative Symptoms</div>
+              <div class="card-desc">Diminutions of normal function:<br>• <strong>Alogia</strong> — poverty of speech<br>• <strong>Avolition</strong> — decreased goal-directed activity<br>• <strong>Anhedonia</strong> — inability to experience pleasure<br>• <strong>Affective flattening</strong> — reduced emotional expression<br>• <strong>Asociality</strong> — social withdrawal<br><br><em>Respond poorly to antipsychotics</em></div>
+            </div>
+          </div>
+
+          <h3 style="color:var(--heading);font-size:18px;margin:24px 0 14px;">Schizophrenia — DSM-5 Criteria</h3>
+          <div class="info-box">
+            <div class="box-title">Diagnostic Criteria</div>
+            <strong>A.</strong> ≥2 of following for ≥1 month (≥1 must be 1, 2, or 3):<br>
+            1. Delusions, 2. Hallucinations, 3. Disorganized speech, 4. Disorganized/catatonic behavior, 5. Negative symptoms<br><br>
+            <strong>B.</strong> Social/occupational dysfunction since onset<br>
+            <strong>C.</strong> Duration ≥6 months (including prodromal/residual phases)<br>
+            <strong>D.</strong> Exclude schizoaffective, bipolar/depressive with psychosis<br>
+            <strong>E.</strong> Not due to substance/medical condition
+          </div>
+
+          <div class="table-wrap" style="margin-top:20px;">
+            <table>
+              <tr><th>Phase</th><th>Duration</th><th>Features</th></tr>
+              <tr><td><strong>Prodromal</strong></td><td>Months–years before</td><td>Social withdrawal, odd beliefs, declining function, attenuated psychotic symptoms</td></tr>
+              <tr><td><strong>Active/Acute</strong></td><td>Variable</td><td>Full positive symptoms — hallucinations, delusions, disorganization</td></tr>
+              <tr><td><strong>Residual</strong></td><td>After active phase</td><td>Negative symptoms, mild positive symptoms, social/occupational impairment</td></tr>
+            </table>
+          </div>
+
+          <h3 style="color:var(--heading);font-size:18px;margin:24px 0 14px;">Etiology of Schizophrenia</h3>
+          <div class="accordion">
+            <div class="acc-item">
+              <div class="acc-header" onclick="toggleAcc(this)">Dopamine Hypothesis <span class="acc-arrow">▼</span></div>
+              <div class="acc-body">Excess dopamine activity in mesolimbic pathway → positive symptoms. Deficit in mesocortical pathway → negative/cognitive symptoms. Evidence: antipsychotics block D2 receptors; dopamine agonists (amphetamines) can induce psychosis. Newer: glutamate (NMDA receptor hypofunction) also plays a major role.</div>
+            </div>
+            <div class="acc-item">
+              <div class="acc-header" onclick="toggleAcc(this)">Genetic Factors <span class="acc-arrow">▼</span></div>
+              <div class="acc-body">Heritability ~80%. Risk: General population 1%, First-degree relative 10%, MZ twin ~50% concordance. Multiple genes each with small effect (polygenic). Key genes: DISC1, COMT, NRG1, DTNBP1. Copy number variations (deletions/duplications) also implicated.</div>
+            </div>
+            <div class="acc-item">
+              <div class="acc-header" onclick="toggleAcc(this)">Neurodevelopmental Hypothesis <span class="acc-arrow">▼</span></div>
+              <div class="acc-body">Schizophrenia as a disorder of brain development. Risk factors: prenatal infections (influenza), obstetric complications, winter birth (neurodevelopmental insult during 2nd trimester), advanced paternal age, urban birth, migration. Brain shows: enlarged ventricles, reduced gray matter volume, hippocampal abnormalities.</div>
+            </div>
+          </div>
+
+          <h3 style="color:var(--heading);font-size:18px;margin:24px 0 14px;">Schizophrenia Spectrum Disorders</h3>
+          <div class="table-wrap">
+            <table>
+              <tr><th>Disorder</th><th>Key Distinguishing Feature</th><th>Duration</th></tr>
+              <tr><td>Brief Psychotic Disorder</td><td>Psychotic symptoms with sudden onset</td><td>1 day – 1 month</td></tr>
+              <tr><td>Schizophreniform Disorder</td><td>Like schizophrenia but shorter duration</td><td>1–6 months</td></tr>
+              <tr><td>Schizophrenia</td><td>Classic — hallucinations, delusions, negative symptoms</td><td>≥6 months</td></tr>
+              <tr><td>Schizoaffective Disorder</td><td>Psychosis + prominent mood episode; psychosis present without mood symptoms for ≥2 weeks</td><td>Ongoing</td></tr>
+              <tr><td>Delusional Disorder</td><td>Non-bizarre delusions; no hallucinations/disorganization; functioning relatively preserved</td><td>≥1 month</td></tr>
+            </table>
+          </div>
+
+          <div class="tip-box" style="margin-top:16px;">
+            <div class="box-title">Treatment</div>
+            <span style="color:var(--text);">
+            <strong>Antipsychotics:</strong> First generation (typical) — haloperidol, chlorpromazine (D2 blockade; extrapyramidal side effects). Second generation (atypical) — clozapine, risperidone, olanzapine, quetiapine (D2 + 5-HT2A blockade; metabolic side effects). Clozapine: only FDA-approved for treatment-resistant schizophrenia but risk of agranulocytosis.<br>
+            <strong>Psychosocial:</strong> CBT-p (CBT for psychosis), family therapy/psychoeducation (reduce expressed emotion), social skills training, supported employment
+            </span>
+          </div>
+        </div>
+      </div>
+
+      <!-- ========== DISSOCIATIVE ========== -->
+      <div class="page" id="page-dissociative">
+        <div class="section">
+          <div class="section-header">
+            <div class="section-number">11</div>
+            <h2>Dissociative Disorders</h2>
+          </div>
+          <div class="prose"><p>Dissociative disorders are characterized by disruption or discontinuity in the normal integration of consciousness, memory, identity, emotion, perception, behavior, and sense of self. They are strongly associated with <strong>trauma and childhood abuse</strong>.</p></div>
+
+          <div class="accordion">
+            <div class="acc-item">
+              <div class="acc-header" onclick="toggleAcc(this)">
+                Dissociative Identity Disorder (DID)
+                <span class="acc-arrow">▼</span>
+              </div>
+              <div class="acc-body">
+                <p><strong>Core feature:</strong> Presence of two or more distinct personality states/identities, each with its own pattern of perceiving and relating to self and environment</p>
+                <p><strong>Amnesia:</strong> Inability to recall important autobiographical information, inconsistent with ordinary forgetting, occurring in the context of identity disruption</p>
+                <p><strong>Associated features:</strong> Voices (internal, not external hallucinations), rapid shifts between alters, fugue-like episodes, time gaps</p>
+                <p><strong>Etiology:</strong> Overwhelming childhood trauma (abuse, neglect) before age 9 while attachment system is developing. Dissociation as a defense mechanism.</p>
+                <p><strong>Treatment:</strong> Phase-based trauma therapy — phase 1 (safety/stabilization), phase 2 (trauma processing), phase 3 (integration/reintegration). EMDR. Long-term psychotherapy.</p>
+              </div>
+            </div>
+            <div class="acc-item">
+              <div class="acc-header" onclick="toggleAcc(this)">
+                Dissociative Amnesia (+ Dissociative Fugue)
+                <span class="acc-arrow">▼</span>
+              </div>
+              <div class="acc-body">
+                <p><strong>Dissociative Amnesia:</strong> Inability to recall important autobiographical information (usually traumatic) inconsistent with ordinary forgetting. Localized (most common — specific time period), selective, or generalized amnesia.</p>
+                <p><strong>Dissociative Fugue</strong> (specifier in DSM-5): Purposeful travel/confused wandering + amnesia for identity or other important autobiographical information. May assume new identity. Rare, usually resolves spontaneously.</p>
+              </div>
+            </div>
+            <div class="acc-item">
+              <div class="acc-header" onclick="toggleAcc(this)">
+                Depersonalization/Derealization Disorder
+                <span class="acc-arrow">▼</span>
+              </div>
+              <div class="acc-body">
+                <p><strong>Depersonalization:</strong> Feeling detached from one's mental processes or body (like an outside observer), feeling like a robot, emotional numbness, dreamlike quality to one's life</p>
+                <p><strong>Derealization:</strong> Sense of unreality or detachment from surroundings (world seems unreal, dreamlike, distant, distorted)</p>
+                <p>Reality testing remains intact (distinguishes from psychosis). Symptoms cause significant distress or impairment. Can be triggered by anxiety, fatigue, stress, cannabis, trauma.</p>
+              </div>
+            </div>
+          </div>
+
+          <div class="info-box" style="margin-top:16px;">
+            <div class="box-title">Dissociation vs. Psychosis</div>
+            In dissociation, the person typically retains insight — they know something is "not right" with their perception. In psychosis, reality testing is impaired — the person believes the distorted perception is real. This distinction is clinically critical.
+          </div>
+        </div>
+      </div>
+
+      <!-- ========== SUBSTANCE ========== -->
+      <div class="page" id="page-substance">
+        <div class="section">
+          <div class="section-header">
+            <div class="section-number">12</div>
+            <h2>Substance-Related Disorders</h2>
+          </div>
+          <div class="prose"><p>DSM-5 reorganized substance disorders into a single <strong>Substance Use Disorder (SUD)</strong> continuum (mild, moderate, severe), eliminating the distinction between "abuse" and "dependence." Each substance class has its own criteria.</p></div>
+
+          <h3 style="color:var(--heading);font-size:18px;margin:24px 0 14px;">DSM-5 General Criteria for Substance Use Disorder</h3>
+          <div class="info-box">
+            <div class="box-title">11 Diagnostic Criteria (2–3 = mild; 4–5 = moderate; 6+ = severe)</div>
+            <strong>Impaired control:</strong> 1. Taking more/longer than intended; 2. Desire/failed attempts to cut down; 3. Much time spent obtaining/using/recovering; 4. Craving<br>
+            <strong>Social impairment:</strong> 5. Failure to fulfill major roles; 6. Continued use despite persistent interpersonal problems; 7. Social/recreational activities given up<br>
+            <strong>Risky use:</strong> 8. Recurrent use in hazardous situations; 9. Continued use despite knowledge of harm<br>
+            <strong>Pharmacological:</strong> 10. Tolerance; 11. Withdrawal
+          </div>
+
+          <div class="table-wrap" style="margin-top:20px;">
+            <table>
+              <tr><th>Substance Class</th><th>Mechanism</th><th>Withdrawal Symptoms</th><th>Treatment</th></tr>
+              <tr><td><strong>Alcohol</strong></td><td>GABA-A potentiation, NMDA inhibition</td><td>Tremors, seizures, delirium tremens (DTs), autonomic hyperactivity — DANGEROUS</td><td>Detox with benzodiazepines, naltrexone, acamprosate, disulfiram, AA</td></tr>
+              <tr><td><strong>Opioids</strong></td><td>Mu-opioid receptor agonism → dopamine ↑</td><td>Flu-like: restlessness, myalgia, nausea, vomiting, diarrhea, goosebumps — extremely uncomfortable but rarely fatal</td><td>Methadone, buprenorphine/naloxone (Suboxone), naltrexone; naloxone for overdose</td></tr>
+              <tr><td><strong>Stimulants</strong> (cocaine, amphetamines)</td><td>Dopamine/NE reuptake blockade or release</td><td>"Crash" — depression, fatigue, hypersomnia, increased appetite — not physically dangerous</td><td>No FDA-approved medications; CBT, contingency management</td></tr>
+              <tr><td><strong>Benzodiazepines/Sedatives</strong></td><td>GABA-A potentiation</td><td>Anxiety, insomnia, seizures — DANGEROUS (like alcohol)</td><td>Gradual taper</td></tr>
+              <tr><td><strong>Cannabis</strong></td><td>CB1 receptor agonism</td><td>Irritability, anxiety, sleep disturbance, decreased appetite</td><td>CBT, motivational interviewing</td></tr>
+              <tr><td><strong>Hallucinogens</strong> (LSD, psilocybin)</td><td>5-HT2A agonism</td><td>No significant physical withdrawal; HPPD possible</td><td>Supportive; benzodiazepines for acute agitation</td></tr>
+            </table>
+          </div>
+
+          <div class="tip-box" style="margin-top:16px;">
+            <div class="box-title">Key Distinctions</div>
+            <span style="color:var(--text);">
+            <strong>Tolerance:</strong> Need for markedly increased amounts to achieve same effect<br>
+            <strong>Withdrawal:</strong> Characteristic withdrawal syndrome upon cessation<br>
+            <strong>Dependence</strong> (physical): tolerance + withdrawal (neuroadaptation)<br>
+            <strong>Addiction</strong> (psychological): compulsive use despite negative consequences<br>
+            <strong>Note:</strong> Tolerance and withdrawal alone do NOT diagnose SUD if occurring in prescribed medical context
+            </span>
+          </div>
+        </div>
+      </div>
+
+      <!-- ========== IDD & CHILDHOOD ========== -->
+      <div class="page" id="page-idd">
+        <div class="section">
+          <div class="section-header">
+            <div class="section-number">13</div>
+            <h2>Intellectual Developmental Disorder & Childhood Disorders</h2>
+          </div>
+          <div class="prose"><p>Neurodevelopmental disorders begin in the developmental period, with onset before school age, characterized by developmental deficits that produce impairments in functioning.</p></div>
+
+          <h3 style="color:var(--heading);font-size:18px;margin:24px 0 14px;">Intellectual Developmental Disorder (IDD)</h3>
+          <div class="info-box">
+            <div class="box-title">DSM-5 Criteria — Three Requirements</div>
+            1. <strong>Intellectual deficits</strong> — confirmed by both clinical assessment AND standardized IQ testing (typically IQ &lt;70, i.e., 2+ SD below mean)<br>
+            2. <strong>Adaptive functioning deficits</strong> — across conceptual, social, and practical domains<br>
+            3. <strong>Onset during developmental period</strong> (before age 18)
+          </div>
+
+          <div class="table-wrap" style="margin-top:16px;">
+            <table>
+              <tr><th>Severity</th><th>IQ Range</th><th>% of ID</th><th>Characteristics</th></tr>
+              <tr><td>Mild</td><td>55–70</td><td>~85%</td><td>Can acquire academic skills to ~6th grade level; independent living possible</td></tr>
+              <tr><td>Moderate</td><td>40–55</td><td>~10%</td><td>Can acquire 2nd grade academic skills; semi-independent living with support</td></tr>
+              <tr><td>Severe</td><td>25–40</td><td>~3–4%</td><td>Limited language; requires supervision; simple tasks possible</td></tr>
+              <tr><td>Profound</td><td>&lt;25</td><td>~1–2%</td><td>Minimal communication; requires total care; often comorbid physical disabilities</td></tr>
+            </table>
+          </div>
+
+          <h3 style="color:var(--heading);font-size:18px;margin:28px 0 14px;">Autism Spectrum Disorder (ASD)</h3>
+          <div class="prose">
+            <p>DSM-5 collapsed previous categories (Autistic Disorder, Asperger's, PDD-NOS) into a single <strong>Autism Spectrum Disorder</strong> with severity specifiers.</p>
+          </div>
+          <div class="grid">
+            <div class="card" style="border-color:rgba(124,110,240,0.3);">
+              <div class="card-title" style="color:var(--accent);">Domain A: Social Communication & Interaction</div>
+              <div class="card-desc">Deficits in social-emotional reciprocity; nonverbal communication; developing/maintaining relationships. Must be present across multiple contexts.</div>
+            </div>
+            <div class="card" style="border-color:rgba(90,200,168,0.3);">
+              <div class="card-title" style="color:var(--accent2);">Domain B: Restricted/Repetitive Behaviors</div>
+              <div class="card-desc">Stereotyped/repetitive motor movements; insistence on sameness/rigid routines; highly restricted, fixated interests; hyper/hyposensitivity to sensory input. ≥2 of 4 required.</div>
+            </div>
+          </div>
+
+          <h3 style="color:var(--heading);font-size:18px;margin:24px 0 14px;">ADHD (Attention-Deficit/Hyperactivity Disorder)</h3>
+          <div class="table-wrap">
+            <table>
+              <tr><th>Presentation</th><th>Core Symptoms</th><th>Criteria</th></tr>
+              <tr><td>Predominantly Inattentive</td><td>Fails to pay attention, makes careless mistakes, doesn't follow through, loses things, easily distracted, forgetful</td><td>≥6 inattention symptoms (children); ≥5 (adults ≥17)</td></tr>
+              <tr><td>Predominantly Hyperactive-Impulsive</td><td>Fidgets, leaves seat, runs/climbs inappropriately, talks excessively, interrupts, blurts out answers</td><td>≥6 hyperactive-impulsive symptoms (children); ≥5 (adults)</td></tr>
+              <tr><td>Combined</td><td>Both inattention AND hyperactivity-impulsivity</td><td>Meets both sets</td></tr>
+            </table>
+          </div>
+          <div class="info-box" style="margin-top:12px;">
+            <div class="box-title">ADHD Key Facts</div>
+            Onset before 12 years; symptoms in ≥2 settings; prevalence ~5–7% in children; more commonly diagnosed in males (3:1 ratio). Treatment: stimulants (methylphenidate, amphetamines) are first-line; atomoxetine (non-stimulant); behavioral therapy; parent training.
+          </div>
+
+          <h3 style="color:var(--heading);font-size:18px;margin:24px 0 14px;">Other Childhood Disorders</h3>
+          <div class="accordion">
+            <div class="acc-item">
+              <div class="acc-header" onclick="toggleAcc(this)">Conduct Disorder & Oppositional Defiant Disorder <span class="acc-arrow">▼</span></div>
+              <div class="acc-body">
+                <p><strong>ODD:</strong> Angry/irritable mood, argumentative/defiant behavior, vindictiveness; >6 months; not during psychosis/SUD. More common in preschool. Precursor to CD.</p>
+                <p><strong>Conduct Disorder:</strong> Persistent pattern violating rights of others and societal norms. Four categories: aggression to people/animals, destruction of property, deceitfulness/theft, serious rules violations. Callous-unemotional traits specifier. Risk factor for Antisocial PD in adults.</p>
+              </div>
+            </div>
+            <div class="acc-item">
+              <div class="acc-header" onclick="toggleAcc(this)">Specific Learning Disorder <span class="acc-arrow">▼</span></div>
+              <div class="acc-body">
+                <p>Difficulties learning and using academic skills, confirmed by clinical assessment; present for ≥6 months despite intervention. Specifiers: <strong>With impairment in reading</strong> (dyslexia), <strong>With impairment in written expression</strong> (dysgraphia), <strong>With impairment in mathematics</strong> (dyscalculia). Not explained by intellectual disability, inadequate instruction, or sensory impairments.</p>
+              </div>
+            </div>
+            <div class="acc-item">
+              <div class="acc-header" onclick="toggleAcc(this)">Separation Anxiety, Selective Mutism, Enuresis <span class="acc-arrow">▼</span></div>
+              <div class="acc-body">
+                <p><strong>Separation Anxiety Disorder:</strong> Excessive fear/anxiety about separation from attachment figures; inappropriate for developmental level. Most common anxiety disorder in children under 12.</p>
+                <p><strong>Selective Mutism:</strong> Consistent failure to speak in specific social situations despite speaking in others. Associated with social anxiety. Onset typically before 5 years.</p>
+                <p><strong>Enuresis:</strong> Repeated voiding of urine into bed or clothes (≥2×/week for ≥3 months or causing distress) in children ≥5 years. Nocturnal (most common), diurnal, or both. Treatment: Enuresis alarm (most effective), desmopressin.</p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- ========== PERSONALITY DISORDERS ========== -->
+      <div class="page" id="page-personality">
+        <div class="section">
+          <div class="section-header">
+            <div class="section-number">14</div>
+            <h2>Personality Disorders</h2>
+          </div>
+          <div class="prose"><p>Personality disorders are <strong>enduring, inflexible patterns</strong> of inner experience and behavior that deviate markedly from cultural expectations, are pervasive and stable over time (onset adolescence/early adulthood), and cause significant distress or functional impairment. DSM-5 organizes them into 3 Clusters.</p></div>
+
+          <div class="info-box">
+            <div class="box-title">General Criteria for Any Personality Disorder</div>
+            Enduring pattern manifested in ≥2 of: cognition, affectivity, interpersonal functioning, impulse control. Inflexible and pervasive across situations. Leads to distress/impairment. Stable and long duration, traceable to adolescence/early adulthood. Not better explained by another mental disorder, substance, or medical condition.
+          </div>
+
+          <h3 style="color:var(--heading);font-size:18px;margin:24px 0 14px;">Cluster A — "Odd/Eccentric"</h3>
+          <div class="table-wrap">
+            <table>
+              <tr><th>Disorder</th><th>Core Feature</th><th>Key Symptoms</th></tr>
+              <tr><td><strong>Paranoid PD</strong></td><td>Pervasive distrust and suspicion</td><td>Suspects exploitation/harm without justification, bears grudges, perceives attacks in innocuous events, questions loyalty of friends, reads hidden meanings</td></tr>
+              <tr><td><strong>Schizoid PD</strong></td><td>Detachment from social relationships, restricted emotional expression</td><td>Neither desires nor enjoys close relationships, prefers solitude, little interest in sex, indifference to praise/criticism, emotional coldness, flat affect</td></tr>
+              <tr><td><strong>Schizotypal PD</strong></td><td>Acute discomfort in close relationships, cognitive/perceptual distortions, eccentricities</td><td>Ideas of reference, magical thinking, unusual perceptual experiences, odd speech, suspiciousness, inappropriate/constricted affect, odd behavior, no close friends</td></tr>
+            </table>
+          </div>
+
+          <h3 style="color:var(--heading);font-size:18px;margin:24px 0 14px;">Cluster B — "Dramatic/Emotional/Erratic"</h3>
+          <div class="table-wrap">
+            <table>
+              <tr><th>Disorder</th><th>Core Feature</th><th>Key Symptoms</th></tr>
+              <tr><td><strong>Antisocial PD</strong></td><td>Disregard for and violation of others' rights</td><td>Failure to conform to lawful behaviors, deceitfulness, impulsivity, irritability/aggressiveness, disregard for safety, irresponsibility, lack of remorse. Must be ≥18 with evidence of CD before 15. Psychopathy overlap.</td></tr>
+              <tr><td><strong>Borderline PD</strong></td><td>Instability of interpersonal relationships, self-image, affects, impulsivity</td><td>Frantic avoidance of abandonment, unstable/intense relationships (idealization/devaluation), identity disturbance, impulsivity in ≥2 self-damaging areas, suicidal/self-mutilating behavior, affective instability, chronic emptiness, inappropriate intense anger, dissociation</td></tr>
+              <tr><td><strong>Histrionic PD</strong></td><td>Excessive emotionality and attention-seeking</td><td>Uncomfortable when not center of attention, sexually provocative, rapidly shifting shallow emotions, uses appearance to draw attention, impressionistic speech, theatricality, suggestibility, considers relationships closer than they are</td></tr>
+              <tr><td><strong>Narcissistic PD</strong></td><td>Grandiosity, need for admiration, lack of empathy</td><td>Grandiose sense of self-importance, preoccupied with fantasies of success/power, believes special/unique, requires excessive admiration, sense of entitlement, interpersonally exploitative, lacks empathy, envious of others, arrogant</td></tr>
+            </table>
+          </div>
+
+          <h3 style="color:var(--heading);font-size:18px;margin:24px 0 14px;">Cluster C — "Anxious/Fearful"</h3>
+          <div class="table-wrap">
+            <table>
+              <tr><th>Disorder</th><th>Core Feature</th><th>Key Symptoms</th></tr>
+              <tr><td><strong>Avoidant PD</strong></td><td>Social inhibition, inadequacy, hypersensitivity to negative evaluation</td><td>Avoids occupational activities involving significant interpersonal contact, reluctant to engage with people unless certain of being liked, restraint in intimate relationships, preoccupied with criticism/rejection, inhibited in new situations, views self as inferior, reluctant to take risks</td></tr>
+              <tr><td><strong>Dependent PD</strong></td><td>Excessive need to be taken care of → submissive, clinging</td><td>Difficulty making everyday decisions without excessive advice, needs others to assume responsibility, difficulty expressing disagreement (fear of loss of approval), difficulty initiating projects, goes to excessive lengths to obtain nurturance, urgently seeks new relationship when one ends</td></tr>
+              <tr><td><strong>Obsessive-Compulsive PD (OCPD)</strong></td><td>Preoccupation with orderliness, perfectionism, control</td><td>Preoccupied with details/rules/lists, perfectionism interferes with task completion, excessively devoted to work, overconscientious/scrupulous, hoards objects, reluctant to delegate, rigid/stubborn, miserly. <em>Ego-syntonic</em> (unlike OCD which is ego-dystonic)</td></tr>
+            </table>
+          </div>
+
+          <div class="tip-box" style="margin-top:16px;">
+            <div class="box-title">Treatment of Personality Disorders</div>
+            <span style="color:var(--text);">
+            <strong>BPD:</strong> DBT (Dialectical Behavior Therapy) — gold standard; MBT, schema therapy<br>
+            <strong>Antisocial PD:</strong> Very difficult to treat; CBT for younger patients; address comorbid substance use<br>
+            <strong>Narcissistic/Histrionic:</strong> Psychodynamic approaches<br>
+            <strong>Avoidant:</strong> CBT, SSRIs, social skills training<br>
+            <strong>General note:</strong> Medication treats comorbid symptoms (depression, anxiety), not the personality disorder itself
+            </span>
+          </div>
+        </div>
+      </div>
+
+      <!-- ========== QUIZ PAGE ========== -->
+      <div class="page" id="page-quiz">
+        <div class="section">
+          <div class="section-header">
+            <div class="section-number">✏️</div>
+            <h2>Quiz & Self-Assessment</h2>
+          </div>
+          <div class="prose"><p>Test your knowledge across all topics. Click an answer option to see if it's correct.</p></div>
+
+          <div class="quiz-card">
+            <div class="quiz-q">1. Which of the 4 D's refers to behaviors that interfere with an individual's daily functioning and activities?</div>
+            <div class="quiz-options">
+              <div class="quiz-opt" onclick="answerQuiz(this, false, 'Deviance refers to behavior departing from cultural norms.')">A. Deviance</div>
+              <div class="quiz-opt" onclick="answerQuiz(this, false, 'Distress refers to personal suffering experienced by the individual.')">B. Distress</div>
+              <div class="quiz-opt" onclick="answerQuiz(this, true, 'Correct! Dysfunction refers to impairment in occupational, social, or personal functioning.')">C. Dysfunction</div>
+              <div class="quiz-opt" onclick="answerQuiz(this, false, 'Danger refers to risk of harm to self or others.')">D. Danger</div>
+            </div>
+            <div class="quiz-feedback"></div>
+          </div>
+
+          <div class="quiz-card">
+            <div class="quiz-q">2. Who first proposed that mental illness had natural (biological) causes rather than supernatural ones, introducing the concept of humoral imbalances?</div>
+            <div class="quiz-options">
+              <div class="quiz-opt" onclick="answerQuiz(this, false, 'Pinel was known for unshackling patients at Bicêtre and introducing moral treatment in 1793.')">A. Philippe Pinel</div>
+              <div class="quiz-opt" onclick="answerQuiz(this, true, 'Correct! Hippocrates (~400 BCE) rejected supernatural explanations and proposed natural causes — including his humoral theory — as the first biological model of mental illness.')">B. Hippocrates</div>
+              <div class="quiz-opt" onclick="answerQuiz(this, false, 'Emil Kraepelin developed the first comprehensive classification system in the 19th century.')">C. Emil Kraepelin</div>
+              <div class="quiz-opt" onclick="answerQuiz(this, false, 'Sigmund Freud developed psychoanalysis in the late 19th/early 20th century.')">D. Sigmund Freud</div>
+            </div>
+            <div class="quiz-feedback"></div>
+          </div>
+
+          <div class="quiz-card">
+            <div class="quiz-q">3. In the DSM-5 diagnostic criteria for schizophrenia, which of the following is NOT sufficient as a sole criterion (i.e., at least one of the following must be present)?</div>
+            <div class="quiz-options">
+              <div class="quiz-opt" onclick="answerQuiz(this, false, 'Delusions are sufficient as one of the required items that must be present.')">A. Delusions</div>
+              <div class="quiz-opt" onclick="answerQuiz(this, false, 'Hallucinations are sufficient as one of the required items.')">B. Hallucinations</div>
+              <div class="quiz-opt" onclick="answerQuiz(this, false, 'Disorganized speech is sufficient as one of the required items.')">C. Disorganized speech</div>
+              <div class="quiz-opt" onclick="answerQuiz(this, true, 'Correct! Negative symptoms alone are not sufficient — at least one of delusions, hallucinations, or disorganized speech must be present for a schizophrenia diagnosis.')">D. Negative symptoms only</div>
+            </div>
+            <div class="quiz-feedback"></div>
+          </div>
+
+          <div class="quiz-card">
+            <div class="quiz-q">4. Which personality disorder is characterized by pervasive instability in interpersonal relationships, self-image, and affects, with frantic efforts to avoid abandonment?</div>
+            <div class="quiz-options">
+              <div class="quiz-opt" onclick="answerQuiz(this, false, 'Histrionic PD is characterized by excessive emotionality and attention-seeking behavior.')">A. Histrionic PD</div>
+              <div class="quiz-opt" onclick="answerQuiz(this, true, 'Correct! Borderline PD (BPD) is defined by instability in relationships, self-image, and affect, plus impulsivity. DBT is the gold-standard treatment.')">B. Borderline PD</div>
+              <div class="quiz-opt" onclick="answerQuiz(this, false, 'Narcissistic PD involves grandiosity, need for admiration, and lack of empathy.')">C. Narcissistic PD</div>
+              <div class="quiz-opt" onclick="answerQuiz(this, false, 'Antisocial PD involves disregard for and violation of others\' rights.')">D. Antisocial PD</div>
+            </div>
+            <div class="quiz-feedback"></div>
+          </div>
+
+          <div class="quiz-card">
+            <div class="quiz-q">5. In the Mental State Examination, the difference between "mood" and "affect" is:</div>
+            <div class="quiz-options">
+              <div class="quiz-opt" onclick="answerQuiz(this, true, 'Correct! Mood is the patient\'s subjective, reported emotional state (e.g., \"I feel sad\"). Affect is the clinician\'s objective observation of emotional expression (e.g., flat, labile, congruent).')">A. Mood is subjective (patient-reported); affect is objective (clinician-observed)</div>
+              <div class="quiz-opt" onclick="answerQuiz(this, false, 'This is reversed — affect is observed, mood is reported.')">B. Affect is subjective; mood is objective</div>
+              <div class="quiz-opt" onclick="answerQuiz(this, false, 'Mood can persist for hours or days; affect can change moment to moment.')">C. Mood changes rapidly; affect is stable</div>
+              <div class="quiz-opt" onclick="answerQuiz(this, false, 'They are distinct concepts that are both assessed in the MSE.')">D. They are identical terms used interchangeably</div>
+            </div>
+            <div class="quiz-feedback"></div>
+          </div>
+
+          <div class="quiz-card">
+            <div class="quiz-q">6. Which ICD-10 code range covers Mood (Affective) Disorders?</div>
+            <div class="quiz-options">
+              <div class="quiz-opt" onclick="answerQuiz(this, false, 'F10–F19 covers Substance-related disorders.')">A. F10–F19</div>
+              <div class="quiz-opt" onclick="answerQuiz(this, false, 'F20–F29 covers Schizophrenia spectrum disorders.')">B. F20–F29</div>
+              <div class="quiz-opt" onclick="answerQuiz(this, true, 'Correct! F30–F39 covers Mood (affective) disorders, including bipolar disorder (F31) and depressive episodes (F32–F33).')">C. F30–F39</div>
+              <div class="quiz-opt" onclick="answerQuiz(this, false, 'F40–F48 covers Neurotic, stress-related, and somatoform disorders.')">D. F40–F48</div>
+            </div>
+            <div class="quiz-feedback"></div>
+          </div>
+
+          <div class="quiz-card">
+            <div class="quiz-q">7. The diathesis-stress model of psychopathology proposes that mental disorders result from:</div>
+            <div class="quiz-options">
+              <div class="quiz-opt" onclick="answerQuiz(this, false, 'The dopamine hypothesis is specific to schizophrenia, not a general etiological model.')">A. Dopamine excess combined with serotonin deficiency</div>
+              <div class="quiz-opt" onclick="answerQuiz(this, false, 'This is the psychoanalytic/psychodynamic view, not the diathesis-stress model.')">B. Early childhood trauma alone</div>
+              <div class="quiz-opt" onclick="answerQuiz(this, true, 'Correct! The diathesis-stress model proposes that a pre-existing vulnerability (diathesis — biological, psychological, or genetic) interacts with environmental stressors to produce a mental disorder.')">C. An interaction between pre-existing vulnerability and environmental stress</div>
+              <div class="quiz-opt" onclick="answerQuiz(this, false, 'Cultural factors are part of the sociocultural model, though they can be stressors in diathesis-stress.')">D. Cultural norms exclusively determining which behaviors are labeled abnormal</div>
+            </div>
+            <div class="quiz-feedback"></div>
+          </div>
+
+          <div class="quiz-card">
+            <div class="quiz-q">8. Beck's Cognitive Triad in depression consists of negative views of:</div>
+            <div class="quiz-options">
+              <div class="quiz-opt" onclick="answerQuiz(this, false, 'Beck\'s triad includes self, world, and future — not others or behavior.')">A. Others, society, and behavior</div>
+              <div class="quiz-opt" onclick="answerQuiz(this, true, 'Correct! Beck\'s Cognitive Triad = (1) Negative view of self ("I am worthless"), (2) Negative view of the world ("Everything is hopeless"), (3) Negative view of the future ("Things will never improve").')">B. Self, world, and future</div>
+              <div class="quiz-opt" onclick="answerQuiz(this, false, 'Cognition, emotion, and behavior is the CBT model — not specifically Beck\'s triad.')">C. Cognition, emotion, and behavior</div>
+              <div class="quiz-opt" onclick="answerQuiz(this, false, 'Past, present, and future is not the correct formulation of Beck\'s triad.')">D. Past, present, and future</div>
+            </div>
+            <div class="quiz-feedback"></div>
+          </div>
+
+          <div id="quizScore" style="display:none;background:var(--card);border:1px solid var(--border);border-radius:12px;padding:24px;text-align:center;margin-top:16px;">
+            <div style="font-size:28px;font-weight:700;color:var(--heading);" id="scoreNum">0/8</div>
+            <div style="color:var(--muted);margin-top:6px;">Quiz Complete!</div>
+          </div>
+        </div>
+      </div>
+
+    </div>
+  </div>
+</div>
+
+<script>
+  let completedPages = new Set();
+  let totalPages = 13;
+  let quizAnswers = 0;
+  let quizTotal = 8;
+
+  function showPage(pageId) {
+    document.querySelectorAll('.page').forEach(p => p.classList.remove('active'));
+    document.querySelectorAll('.nav-item').forEach(n => n.classList.remove('active'));
+    document.getElementById('page-' + pageId).classList.add('active');
+    const navItems = document.querySelectorAll('.nav-item');
+    navItems.forEach(item => {
+      if (item.getAttribute('onclick') && item.getAttribute('onclick').includes("'" + pageId + "'")) {
+        item.classList.add('active');
+        item.classList.add('done');
+        item.querySelector('.nav-progress').style.opacity = '1';
+      }
+    });
+    completedPages.add(pageId);
+    document.getElementById('progressPill').textContent = completedPages.size + ' of ' + totalPages + ' visited';
+    const titles = {
+      'intro': 'Introduction & Overview',
+      'definitions': 'Definition & Scope',
+      'history': 'Historical Conceptions',
+      'approaches': 'Approaches to Psychopathology',
+      'histmse': 'History Taking & MSE',
+      'dsm': 'DSM-5 Classification',
+      'icd': 'ICD-10 Classification',
+      'organic': 'Organic Disorders',
+      'anxiety': 'Anxiety & Somatoform Disorders',
+      'mood': 'Mood Disorders & Suicide',
+      'psychotic': 'Psychotic Disorders',
+      'dissociative': 'Dissociative Disorders',
+      'substance': 'Substance-Related Disorders',
+      'idd': 'IDD & Childhood Disorders',
+      'personality': 'Personality Disorders',
+      'quiz': 'Quiz & Self-Assessment'
+    };
+    document.getElementById('pageTitle').textContent = titles[pageId] || pageId;
+    window.scrollTo(0, 0);
+    closeSidebar();
+  }
+
+  function toggleAcc(header) {
+    const body = header.nextElementSibling;
+    const arrow = header.querySelector('.acc-arrow');
+    body.classList.toggle('open');
+    arrow.classList.toggle('open');
+  }
+
+  function answerQuiz(opt, isCorrect, explanation) {
+    const card = opt.closest('.quiz-card');
+    const opts = card.querySelectorAll('.quiz-opt');
+    if (card.classList.contains('answered')) return;
+    card.classList.add('answered');
+    opts.forEach(o => {
+      if (o === opt) {
+        o.classList.add(isCorrect ? 'correct' : 'wrong');
+      }
+      o.style.pointerEvents = 'none';
+    });
+    const feedback = card.querySelector('.quiz-feedback');
+    feedback.textContent = explanation;
+    feedback.classList.add('show');
+    if (isCorrect) quizAnswers++;
+    const allCards = document.querySelectorAll('#page-quiz .quiz-card');
+    const answeredCards = document.querySelectorAll('#page-quiz .quiz-card.answered');
+    if (answeredCards.length === allCards.length) {
+      const scoreDiv = document.getElementById('quizScore');
+      scoreDiv.style.display = 'block';
+      document.getElementById('scoreNum').textContent = quizAnswers + '/' + quizTotal;
+      const pct = (quizAnswers / quizTotal) * 100;
+      document.getElementById('scoreNum').style.color = pct >= 75 ? 'var(--accent2)' : pct >= 50 ? 'var(--accent4)' : 'var(--accent3)';
+    }
+  }
+
+  function filterNav(query) {
+    const q = query.toLowerCase();
+    const items = document.querySelectorAll('.nav-item');
+    items.forEach(item => {
+      const label = item.getAttribute('data-label') || item.textContent;
+      item.style.display = label.toLowerCase().includes(q) ? 'flex' : 'none';
+    });
+    document.querySelectorAll('.nav-section-title').forEach(t => {
+      t.style.display = q ? 'none' : 'block';
+    });
+  }
+
+  function toggleSidebar() {
+    const sidebar = document.getElementById('sidebar');
+    const overlay = document.getElementById('overlay');
+    sidebar.classList.toggle('open');
+    overlay.classList.toggle('show');
+  }
+
+  function closeSidebar() {
+    const sidebar = document.getElementById('sidebar');
+    const overlay = document.getElementById('overlay');
+    sidebar.classList.remove('open');
+    overlay.classList.remove('show');
+  }
+</script>
+</body>
+</html>
